@@ -58,6 +58,7 @@ SLUGS = {
     'events': {'el': 'allages-zois', 'en': 'life-events'},
     'privacy': {'el': 'aporrito', 'en': 'privacy'},
     'booklet': {'el': 'mikra-xeria', 'en': 'mikra-xeria'},   # Greek only (page_booklet)
+    'xmas': {'el': 'xristougenna', 'en': 'xristougenna'},   # Greek only (page_xmas)
 }
 NAV = ['about', 'solutions', 'how', 'guides', 'contact']
 T = {
@@ -1650,6 +1651,45 @@ def page_booklet():
 </div></section>
 """ + foot(lang)
 
+def page_xmas():
+    """Christmas 2026 (owner 28–29 Nov: «όχι μόνο like… να φέρω πελάτες κοντά», «ναι, είναι ωραία ιδέα, κάνε τη»): ONE page
+    that every Christmas video links to — the film «Λίγα βήματα πίσω» (from 25 Dec, in the red envelope of the doors row),
+    the 24 doors, a few words of his own, and a gentle invitation for January. No selling in the films; the invitation is
+    here. No promise, no figure, no insurer name. A call-back request from this page reaches the CRM with this page's
+    address as its source (callback.js), so Christmas requests can be told apart. Greek only. Off with XMAS = False."""
+    import re, urllib.parse
+    lang = 'el'
+    title = 'Χριστούγεννα 2026: «Λίγα βήματα πίσω» και 24 πόρτες'
+    desc = 'Η χριστουγεννιάτικη ταινία «Λίγα βήματα πίσω» (25 Δεκεμβρίου, 9 το πρωί), οι 24 πόρτες που ανοίγουν κάθε απόγευμα στις 6, και μια πρόσκληση για τον Ιανουάριο.'
+    h = head(lang, 'xmas', title, desc)
+    h = re.sub(r'<link rel="alternate" hreflang="[^"]+" href="[^"]+">\n', '', h)
+    h = re.sub(r'<a class="lang" [^>]+>[^<]+</a>', '', h)
+    wa = WHATSAPP + '?text=' + urllib.parse.quote('Καλησπέρα, είδα τη χριστουγεννιάτικη ταινία και θα ήθελα να μιλήσουμε.')
+    return h + f"""<section class="page-head on-dark has-media"><div class="wrap"><div class="page-head__text">{crumbs_html(lang, (), 'Χριστούγεννα 2026')}
+<p class="page-head__kicker">Χριστούγεννα 2026 · η ταινία μας</p><h1>Λίγα βήματα πίσω</h1>
+<p class="page-head__lead">Μια ιστορία για την αγάπη, που περνά από γενιά σε γενιά. Η ταινία ανοίγει τα Χριστούγεννα, στις 9 το πρωί. Ως τότε, κάθε απόγευμα στις 6 ανοίγει μια πόρτα.</p>
+<div class="actions"><a class="btn btn-primary" href="#portes">{ICON['arrow']}Δείτε τις πόρτες</a><a class="btn btn-ghost" href="#ianouarios">Η πρόσκληση του Ιανουαρίου</a></div></div>
+<figure class="page-head__media xmas-still"><img src="/assets/xmas/xristougenna.jpg" alt="Ένα πέτρινο χωριό στο βουνό λίγο πριν ξημερώσει· στην πλατεΐτσα με τη νεραντζιά ανάβει ένα φως" width="1600" height="890"></figure></div></section>
+{doors_section()}
+<section class="section"><div class="wrap xmas-letter">
+<div class="section-head"><hr class="rule"><h2>Γιατί αυτή η ιστορία</h2></div>
+<p>Παραμονή Χριστουγέννων, στα χωριά μας, τα παιδιά χτυπούν πόρτες με ένα τρίγωνο στο χέρι. Και κάποιος τα περιμένει λίγα βήματα πίσω.</p>
+<p>Η ταινία είναι για εκείνον που περιμένει. Για τη μητέρα που δένει το κασκόλ, για τον πατέρα στη γωνιά κάτω από τη λάμπα, για τον παππού στο κατώφλι.</p>
+<p>Στη δουλειά μου συναντώ κάθε μέρα το ίδιο πράγμα με άλλη μορφή: ανθρώπους που φροντίζουν να είναι εκεί για τους δικούς τους. Γι’ αυτό την έφτιαξα. Αν σας θυμίσει κάποιον, στείλτε του την.</p>
+<p class="booklet-sign">Γιάννης Φαραζής<small>Ασφαλιστικός Σύμβουλος</small></p>
+</div></section>
+<section class="section tint" id="ianouarios"><div class="wrap contact-grid xmas-invite">
+<div>
+<div class="section-head"><hr class="rule"><h2>Τον Ιανουάριο, μια συζήτηση για την οικογένειά σας</h2></div>
+<p>Με τη νέα χρονιά κοιτάμε μαζί, χωρίς χρέωση και χωρίς δέσμευση, τι έχει ήδη η οικογένειά σας και τι λείπει. Αν δεν χρειάζεται να αλλάξει τίποτα, θα σας το πω.</p>
+<ol class="steps-mini"><li>Διαλέγετε εσείς μέρα και ώρα: στο γραφείο, με βιντεοκλήση ή στο τηλέφωνο.</li><li>Φέρνετε ό,τι συμβόλαια έχετε ήδη. Τα διαβάζουμε μαζί.</li><li>Φεύγετε με καθαρή εικόνα. Η απόφαση είναι πάντα δική σας.</li></ol>
+<div class="actions"><a class="btn btn-primary" href="{url('booking', lang)}">{ICON['cal']}Κλείστε μια πρώτη συζήτηση</a><a class="btn btn-ghost" href="{wa}" rel="noopener">{ICON['wa']}Γράψτε μου στο WhatsApp</a></div>
+<p class="hint">Γενική πληροφόρηση· δεν αποτελεί προσωπική συμβουλή.</p>
+</div>
+{callback_form(lang, title='Ή αφήστε το τηλέφωνό σας', lead='Πείτε μου πότε σας βολεύει και σας καλώ εγώ μετά τις γιορτές. Χωρίς δέσμευση.')}
+</div></section>
+""" + cta_band(lang) + callback_script() + f'<script src="/assets/js/home.js?v={ASSET_V}" defer></script>' + foot(lang)
+
 def redirect_page(to):
     return f'<!doctype html><html lang="el"><head><meta charset="utf-8"><title>Giannis Farazis</title><link rel="canonical" href="{BASE}{to}"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url={to}"></head><body><p><a href="{to}">farazisgiannis.com{to}</a></p></body></html>\n'
 
@@ -1747,6 +1787,7 @@ def main():
                 RENDER['ru'] = False
     if RU_MISSING: print('Russian: not yet translated:', len(RU_MISSING), '→', sorted(RU_MISSING)[:8])
     write('mikra-xeria/index.html', page_booklet()); urls.append(('booklet', 'el', '/mikra-xeria/'))   # Greek only
+    if XMAS: write('xristougenna/index.html', with_print_qr(page_xmas(), '/xristougenna/')); urls.append(('xmas', 'el', '/xristougenna/'))   # Greek only
     for old, to in LEGACY.items(): write(f'{old}/index.html', redirect_page(to))
     write('404.html', with_print_qr(page_404(), '/'))
     if not PREFIX: write('CNAME', 'farazisgiannis.com\n')
@@ -1761,7 +1802,7 @@ def main():
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
     for pid, lang, u in urls:
         sm.append(f'<url><loc>{BASE}{u}</loc><lastmod>{ASSET_V}</lastmod>'
-                  + ''.join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{BASE}{url(pid, l)}"/>' for l in LANGS if pid != 'booklet') + '</url>')
+                  + ''.join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{BASE}{url(pid, l)}"/>' for l in LANGS if pid not in ('booklet', 'xmas')) + '</url>')
     sm.append('</urlset>')
     write('sitemap.xml', '\n'.join(sm) + '\n')
     write('llms.txt', f'''# Giannis Farazis — Insurance Advisor (Cyprus)

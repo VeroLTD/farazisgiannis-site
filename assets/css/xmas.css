@@ -225,3 +225,13 @@ body:has(main > section:first-of-type:is(.hero, .page-head, .about-hero)) .xmas-
 .door--film .door__film-t { position: relative; font-size: clamp(1.25rem, 2vw, 1.55rem); }
 .door--film .door__film-s { position: relative; font-size: .82rem; }
 @media (max-width: 760px) { .doors-top { grid-template-columns: 1fr; } .doors__film { width: min(100%, 330px); margin-inline: auto; } }
+
+/* ---- /xristougenna/ (29 Nov 2026): the Christmas page every film links to */
+.xmas-still img { width: 100%; height: auto; display: block; border-radius: 999px 999px 18px 18px; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 60%; }
+.xmas-letter { max-width: 46rem; }
+.xmas-letter p { font-size: 1.12rem; line-height: 1.75; }
+.xmas-invite { align-items: start; }
+.xmas-invite .steps-mini { margin: 1.2rem 0 1.6rem; }
+.xmas-invite .hint { margin-top: 1rem; }
+.xmas-letter .booklet-sign { font-family: var(--display); font-size: 1.5rem; color: var(--midnight); margin-top: 1.6rem; }
+.xmas-letter .booklet-sign small { display: block; font-family: inherit; font-size: .95rem; color: var(--muted); }
