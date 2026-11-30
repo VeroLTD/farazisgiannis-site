@@ -59,6 +59,7 @@ SLUGS = {
     'privacy': {'el': 'aporrito', 'en': 'privacy'},
     'booklet': {'el': 'mikra-xeria', 'en': 'mikra-xeria'},   # Greek only (page_booklet)
     'xmas': {'el': 'xristougenna', 'en': 'xristougenna'},   # Greek only (page_xmas)
+    'gifts': {'el': 'xristougenna/dora', 'en': 'xristougenna/dora'},   # Greek only (page_gifts)
 }
 NAV = ['about', 'solutions', 'how', 'guides', 'contact']
 T = {
@@ -1653,34 +1654,79 @@ def page_booklet():
 GIFT_PDF = '/assets/xmas/gramma-sto-paidi-mou.pdf'
 SANTA_PDF = '/assets/xmas/gramma-ston-agio-vasili.pdf'
 
-def gift_section():
-    """Christmas gift (owner 30 Nov 14:10/14:39: «να μαζέψω φόρμες… να έχω τηλέφωνα… κάν' το»): the printable «Το γράμμα
-    στο παιδί μου» (tools/xmas/gramma.py). The visitor leaves name and phone and gets the download at once; the request
-    reaches the CRM as a call-back with source …/xristougenna/#gramma. The consent says plainly that he will call after
-    the holidays — nobody is surprised by the call. The PDF itself is not secret (it is a gift); the form is the polite
-    way to ask for a phone number in return."""
+def gifts_teaser():
+    """On /xristougenna/: a short invitation to the gifts page (the form lives there)."""
+    return f"""<section class="section" id="dwro"><div class="wrap xmas-teaser">
+<a class="xmas-teaser__papers" href="{url('gifts', 'el')}" aria-hidden="true" tabindex="-1">
+<img src="/assets/xmas/dora-vasilis-1.jpg" alt="" width="637" height="900" loading="lazy">
+<img src="/assets/xmas/dora-paidi-1.jpg" alt="" width="637" height="900" loading="lazy"></a>
+<div><div class="section-head"><hr class="rule"><h2>Δύο γράμματα για τα Χριστούγεννα</h2></div>
+<p>Ένα που γράφετε εσείς στο παιδί σας, για να το ανοίξει όταν μεγαλώσει. Κι ένα που γράφει το παιδί στον Άγιο Βασίλη, μαζί με την απάντησή του.</p>
+<p>Τα τυπώνετε στο σπίτι, μαζί με φακέλους που κόβετε και διπλώνετε. Είναι δώρο.</p>
+<div class="actions"><a class="btn btn-primary" href="{url('gifts', 'el')}">{ICON['arrow']}Δείτε τα δώρα</a></div></div>
+</div></section>
+"""
+
+def page_gifts():
+    """Christmas gifts page (owner 30 Nov 18:24: «πολύ grande… ιδιαίτερη σελίδα… μοναδικό»). Two printable letters made by
+    tools/xmas/letters.py (HTML → Chrome PDF): «Το γράμμα στο παιδί μου» (2 pages + cut-and-fold envelope sealed «Να
+    ανοιχτεί στα 18 σου χρόνια») and «Γράμμα στον Άγιο Βασίλη» (the child's letter, an envelope with a stamp, and «Η
+    απάντηση του Αγίου Βασίλη» that the parents fill in and leave by the tree on New Year's morning). The visitor leaves
+    name and phone and downloads both at once; the request reaches the CRM as a call-back with source …/dora/#dora. The
+    consent says plainly that he will call after the holidays. Only the parent gives details; nothing is asked of children.
+    Greek only."""
+    import re
     lang = 'el'
-    pdf = GIFT_PDF
-    done = (f'<h3>Τα δώρα σας είναι έτοιμα</h3>\n<p>Ευχαριστώ. Κατεβάστε τα, τυπώστε τα και γράψτε τα με την ησυχία σας, εσείς και τα παιδιά.</p>\n'
-            f'<p><a class="btn btn-primary" href="{pdf}" download>{ICON["arrow"]}«Το γράμμα στο παιδί μου» (PDF)</a></p>\n'
-            f'<p><a class="btn btn-ghost" href="{SANTA_PDF}" download>{ICON["arrow"]}«Γράμμα στον Άγιο Βασίλη», για τα μικρά (PDF)</a></p>\n'
+    title = 'Δύο γράμματα για τα Χριστούγεννα: δώρο για την οικογένεια'
+    desc = '«Το γράμμα στο παιδί μου» και «Γράμμα στον Άγιο Βασίλη»: δύο γράμματα για να τα τυπώσετε στο σπίτι, με φακέλους που κόβετε και διπλώνετε. Δώρο από τον Γιάννη Φαραζή.'
+    h = head(lang, 'gifts', title, desc)
+    h = re.sub(r'<link rel="alternate" hreflang="[^"]+" href="[^"]+">\n', '', h)
+    h = re.sub(r'<a class="lang" [^>]+>[^<]+</a>', '', h)
+    done = ('<h3>Τα γράμματα είναι δικά σας</h3>\n<p>Ευχαριστώ. Κατεβάστε τα, τυπώστε τα σε απλό χαρτί Α4 και γράψτε τα με την ησυχία σας, εσείς και τα παιδιά.</p>\n'
+            f'<p><a class="btn btn-primary" href="{GIFT_PDF}" download>{ICON["arrow"]}Το γράμμα στο παιδί μου</a></p>\n'
+            f'<p><a class="btn btn-ghost" href="{SANTA_PDF}" download>{ICON["arrow"]}Γράμμα στον Άγιο Βασίλη</a></p>\n'
             '<p class="hint">Μετά τις γιορτές θα σας πάρω ένα τηλέφωνο για να γνωριστούμε, όπως συμφωνήσαμε. Αν δεν σας βολεύει, πείτε μου απλά «όχι, ευχαριστώ».</p>')
     consent = ('Συμφωνώ να με καλέσει ο Γιάννης Φαραζής μετά τις γιορτές, για μια σύντομη γνωριμία χωρίς δέσμευση. Το όνομα και το τηλέφωνο καταχωρίζονται '
                f'στο σύστημα του avrastro.com και στο σύστημα διαχείρισης πελατών του. Δείτε την <a href="{url("privacy", lang, "callback")}">πολιτική απορρήτου</a>.')
-    form = callback_form(lang, heading=False, tag='#gramma', consent=consent, done=done,
-                         button=ICON['arrow'] + 'Θέλω τα δώρα', ask_topic=False)
-    return f"""<section class="section" id="dwro"><div class="wrap contact-grid xmas-gift">
-<div>
-<div class="section-head"><hr class="rule"><h2>Δύο δώρα για την οικογένεια</h2>
-<h3>«Το γράμμα στο παιδί μου»</h3></div>
-<p>Τρεις σελίδες για να τυπώσετε και να γράψετε με το χέρι ένα γράμμα στο παιδί σας: τι σας κάνει να γελάτε μαζί του, τι θέλετε να θυμάται, τι του εύχεστε. Το κλείνετε σε φάκελο με την ετικέτα «Να ανοιχτεί στα 18 σου χρόνια».</p>
-<p>Γράφεται σε δέκα λεπτά. Θα το διαβάσει όταν μεγαλώσει.</p>
-<p>Και για τα μικρά: <strong>«Γράμμα στον Άγιο Βασίλη»</strong>, με χώρο για ζωγραφιά και ετικέτα για τον φάκελο.</p>
-<p>Αφήστε το όνομα και το τηλέφωνό σας και τα κατεβάζετε αμέσως.</p>
-</div>
+    form = callback_form(lang, heading=False, tag='#dora', consent=consent, done=done,
+                         button=ICON['arrow'] + 'Θέλω τα γράμματα', ask_topic=False)
+    return h + f"""<section class="page-head on-dark has-media gifts-head"><div class="wrap"><div class="page-head__text">{crumbs_html(lang, (('Χριστούγεννα 2026', url('xmas', lang)),), 'Δώρα')}
+<p class="page-head__kicker">Δώρο για την οικογένεια</p><h1>Δύο γράμματα για τα Χριστούγεννα</h1>
+<p class="page-head__lead">Ένα που γράφετε εσείς στο παιδί σας, για να το ανοίξει όταν μεγαλώσει. Κι ένα που γράφει το παιδί στον Άγιο Βασίλη, μαζί με την απάντηση που του αφήνετε το πρωί της Πρωτοχρονιάς.</p>
+<div class="actions"><a class="btn btn-primary" href="#pare">{ICON['arrow']}Θέλω τα γράμματα</a></div></div>
+<div class="gifts-fan" aria-hidden="true">
+<img src="/assets/xmas/dora-vasilis-1.jpg" alt="" width="637" height="900">
+<img src="/assets/xmas/dora-paidi-fakelos.jpg" alt="" width="637" height="900">
+<img src="/assets/xmas/dora-paidi-1.jpg" alt="" width="637" height="900"></div>
+</div></section>
+<section class="section"><div class="wrap gift-row">
+<div class="gift-row__pages"><img src="/assets/xmas/dora-paidi-1.jpg" alt="Η πρώτη σελίδα του «Γράμματος στο παιδί μου», με κλαδί νεραντζιάς" width="637" height="900" loading="lazy"><img src="/assets/xmas/dora-paidi-fakelos.jpg" alt="Ο φάκελος με τη σφραγίδα «Να ανοιχτεί στα 18 σου χρόνια»" width="637" height="900" loading="lazy"></div>
+<div class="gift-row__text"><p class="gift-row__for">Για εσάς</p><h2>Το γράμμα στο παιδί μου</h2>
+<p>Δύο σελίδες με ερωτήσεις που σας βοηθούν να ξεκινήσετε: τι κάνει και σας κάνει να γελάτε, η πιο όμορφη στιγμή σας φέτος, τι θέλετε να θυμάται πάντα.</p>
+<p>Και ένας φάκελος που κόβετε και διπλώνετε, με σφραγίδα και την επιγραφή <em>«Να ανοιχτεί στα 18 σου χρόνια»</em>. Βάλτε μέσα και μια φωτογραφία της χρονιάς.</p>
+<p class="gift-row__note">Γράφεται σε δέκα λεπτά. Θα το διαβάσει όταν μεγαλώσει.</p></div>
+</div></section>
+<section class="section tint"><div class="wrap gift-row gift-row--rev">
+<div class="gift-row__pages"><img src="/assets/xmas/dora-vasilis-1.jpg" alt="Το «Γράμμα στον Άγιο Βασίλη» με το νυχτερινό χωριό και τη λάμπα" width="637" height="900" loading="lazy"><img src="/assets/xmas/dora-vasilis-apantisi.jpg" alt="«Η απάντηση του Αγίου Βασίλη», για να τη γεμίσουν οι γονείς" width="637" height="900" loading="lazy"></div>
+<div class="gift-row__text"><p class="gift-row__for">Για τα παιδιά</p><h2>Γράμμα στον Άγιο Βασίλη</h2>
+<p>Το παιδί γράφει τι θα ήθελε, γιατί ήταν καλό φέτος και, το πιο σημαντικό, τι εύχεται για κάποιον άλλο. Υπάρχει και χώρος για ζωγραφιά.</p>
+<p>Ο φάκελος έχει γραμματόσημο «Βόρειος Πόλος». Και η τρίτη σελίδα είναι το μυστικό σας: <em>η απάντηση του Αγίου Βασίλη</em>, που τη γεμίζετε εσείς και την αφήνετε στο δέντρο το πρωί της Πρωτοχρονιάς.</p>
+<p class="gift-row__note">Για παιδιά που γράφουν ή ζωγραφίζουν, με λίγη βοήθεια.</p></div>
+</div></section>
+<section class="section"><div class="wrap gifts-steps">
+<div class="section-head"><hr class="rule"><h2>Πώς τα παίρνετε</h2></div>
+<ol class="gifts-steps__list"><li><b>Αφήνετε όνομα και τηλέφωνο</b><span>Μόνο εσείς, ο γονιός. Από τα παιδιά δεν ζητάμε τίποτα.</span></li>
+<li><b>Τα κατεβάζετε αμέσως</b><span>Δύο αρχεία PDF, και τα δύο μαζί.</span></li>
+<li><b>Τα τυπώνετε σε απλό Α4</b><span>Κόβετε τους φακέλους, γράφετε, κλείνετε.</span></li></ol>
+</div></section>
+<section class="section tint" id="pare"><div class="wrap contact-grid gifts-form">
+<div><div class="section-head"><hr class="rule"><h2>Θέλω τα γράμματα</h2></div>
+<p>Είναι δώρο, από εμένα για την οικογένειά σας. Μετά τις γιορτές θα σας πάρω ένα τηλέφωνο για να γνωριστούμε· χωρίς δέσμευση, και μόνο αν το θέλετε.</p>
+<p class="booklet-sign">Γιάννης Φαραζής<small>Ασφαλιστικός Σύμβουλος</small></p>
+<p><a href="{url('xmas', lang)}">Δείτε και την ταινία «Λίγα βήματα πίσω» και τις 24 πόρτες</a></p></div>
 {form}
 </div></section>
-"""
+""" + callback_script() + foot(lang)
 
 def page_xmas():
     """Christmas 2026 (owner 28–29 Nov: «όχι μόνο like… να φέρω πελάτες κοντά», «ναι, είναι ωραία ιδέα, κάνε τη»): ONE page
@@ -1717,9 +1763,9 @@ def page_xmas():
 <div class="actions"><a class="btn btn-primary" href="{url('booking', lang)}">{ICON['cal']}Κλείστε μια πρώτη συζήτηση</a><a class="btn btn-ghost" href="{wa}" rel="noopener">{ICON['wa']}Γράψτε μου στο WhatsApp</a></div>
 <p class="hint">Γενική πληροφόρηση· δεν αποτελεί προσωπική συμβουλή.</p>
 </div>
-<figure class="xmas-gift__thumb"><a href="#dwro"><img src="/assets/xmas/gramma-selida.jpg" alt="Η πρώτη σελίδα του «Γράμματος στο παιδί μου»" width="620" height="877" loading="lazy"></a><figcaption>Το δώρο της χρονιάς: <a href="#dwro">«Το γράμμα στο παιδί μου»</a></figcaption></figure>
+<figure class="xmas-gift__thumb"><a href="{url('gifts', lang)}"><img src="/assets/xmas/dora-paidi-1.jpg" alt="Η πρώτη σελίδα του «Γράμματος στο παιδί μου»" width="637" height="900" loading="lazy"></a><figcaption>Δώρο της χρονιάς: <a href="{url('gifts', lang)}">δύο γράμματα για τα Χριστούγεννα</a></figcaption></figure>
 </div></section>
-{gift_section()}
+{gifts_teaser()}
 """ + cta_band(lang) + callback_script() + f'<script src="/assets/js/home.js?v={ASSET_V}" defer></script>' + foot(lang)
 
 def redirect_page(to):
@@ -1820,6 +1866,7 @@ def main():
     if RU_MISSING: print('Russian: not yet translated:', len(RU_MISSING), '→', sorted(RU_MISSING)[:8])
     write('mikra-xeria/index.html', page_booklet()); urls.append(('booklet', 'el', '/mikra-xeria/'))   # Greek only
     if XMAS: write('xristougenna/index.html', with_print_qr(page_xmas(), '/xristougenna/')); urls.append(('xmas', 'el', '/xristougenna/'))   # Greek only
+    if XMAS: write('xristougenna/dora/index.html', with_print_qr(page_gifts(), '/xristougenna/dora/')); urls.append(('gifts', 'el', '/xristougenna/dora/'))   # Greek only
     for old, to in LEGACY.items(): write(f'{old}/index.html', redirect_page(to))
     write('404.html', with_print_qr(page_404(), '/'))
     if not PREFIX: write('CNAME', 'farazisgiannis.com\n')
@@ -1834,7 +1881,7 @@ def main():
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
     for pid, lang, u in urls:
         sm.append(f'<url><loc>{BASE}{u}</loc><lastmod>{ASSET_V}</lastmod>'
-                  + ''.join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{BASE}{url(pid, l)}"/>' for l in LANGS if pid not in ('booklet', 'xmas')) + '</url>')
+                  + ''.join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{BASE}{url(pid, l)}"/>' for l in LANGS if pid not in ('booklet', 'xmas', 'gifts')) + '</url>')
     sm.append('</urlset>')
     write('sitemap.xml', '\n'.join(sm) + '\n')
     write('llms.txt', f'''# Giannis Farazis — Insurance Advisor (Cyprus)
