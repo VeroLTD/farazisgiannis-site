@@ -235,3 +235,11 @@ body:has(main > section:first-of-type:is(.hero, .page-head, .about-hero)) .xmas-
 .xmas-invite .hint { margin-top: 1rem; }
 .xmas-letter .booklet-sign { font-family: var(--display); font-size: 1.5rem; color: var(--midnight); margin-top: 1.6rem; }
 .xmas-letter .booklet-sign small { display: block; font-family: inherit; font-size: .95rem; color: var(--muted); }
+
+/* Christmas gift «Το γράμμα στο παιδί μου» (30 Nov 2026) */
+.xmas-gift { align-items: start; }
+.xmas-gift__thumb { margin: 0; justify-self: center; max-width: 19rem; }
+.xmas-gift__thumb img { display: block; width: 100%; height: auto; border-radius: 4px; box-shadow: 0 14px 34px rgba(22, 27, 38, .16); transform: rotate(-1.5deg); }
+.xmas-gift__thumb figcaption { margin-top: 1rem; text-align: center; font-size: .95rem; color: var(--muted, #5b5e68); }
+.xmas-gift .callback-done .btn { margin-top: .4rem; }
+@media (prefers-reduced-motion: reduce) { .xmas-gift__thumb img { transform: none; } }

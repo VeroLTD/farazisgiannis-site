@@ -20,7 +20,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, 'site')
 BASE = 'https://farazisgiannis.com'
 UPDATED = '2026-10-14'   # privacy page "last updated" (call-back requests added 14 Oct 2026)
-ASSET_V = '2026-11-26'   # cache key of site.css / site.js, and the sitemap date (ideas track pages added 14 Oct 2026)
+ASSET_V = '2026-11-30'   # cache key of site.css / site.js, and the sitemap date (ideas track pages added 14 Oct 2026)
 PHONE = '+357 97 840941'; TEL = '+35797840941'
 OFFICE = '+357 22 124867'; OFFICE_TEL = '+35722124867'
 WHATSAPP = 'https://wa.me/35797840941'
@@ -1007,7 +1007,7 @@ BOOKING_TOPICS = [('review', 'Ετήσια επανεξέταση', 'Annual revi
 BOOKING_MODES = [('office', 'Στο γραφείο', 'At the office'), ('video', 'Βιντεοκλήση', 'Video call'), ('phone', 'Τηλεφωνικά', 'By phone')]
 CALLBACK_TIMES = [('morning', 'Πρωί', 'Morning'), ('midday', 'Μεσημέρι', 'Midday'), ('afternoon', 'Απόγευμα', 'Afternoon')]
 
-def callback_form(lang, topic='life', title=None, lead=None, heading=True):
+def callback_form(lang, topic='life', title=None, lead=None, heading=True, button=None, done=None, tag='', consent=None, ask_topic=True):
     """«Πάρτε με τηλέφωνο» (ideas track 8, 14 Oct 2026): name, phone, when a call suits and a LIFE topic. Sent by
     assets/js/callback.js to avrastro.com's contact endpoint as a call-back request (CORS allow-list there, JSON, no
     cookies); it reaches the CRM inbox as a call task at that time of day. No e-mail asked. One per page."""
@@ -1018,25 +1018,24 @@ def callback_form(lang, topic='life', title=None, lead=None, heading=True):
     title = title or ('Πάρτε με τηλέφωνο' if el else 'Ask me to call you')
     lead = lead or ('Αφήστε όνομα και τηλέφωνο, πείτε μου πότε σας βολεύει, και σας καλώ εγώ. Χωρίς δέσμευση.' if el
                     else 'Leave your name and phone number, tell me when suits you, and I will call you. No commitment.')
-    consent = (f'Συμφωνώ να με καλέσει ο Γιάννης Φαραζής για αυτό το αίτημα. Το αίτημα καταχωρίζεται στο σύστημα του avrastro.com και στο σύστημα διαχείρισης πελατών του. Δείτε την <a href="{url("privacy", lang, "callback")}">πολιτική απορρήτου</a>.' if el
+    consent = consent or (f'Συμφωνώ να με καλέσει ο Γιάννης Φαραζής για αυτό το αίτημα. Το αίτημα καταχωρίζεται στο σύστημα του avrastro.com και στο σύστημα διαχείρισης πελατών του. Δείτε την <a href="{url("privacy", lang, "callback")}">πολιτική απορρήτου</a>.' if el
                else f'I agree that Giannis Farazis may call me about this request. The request is recorded in the avrastro.com system and in his client management system. See the <a href="{url("privacy", lang, "callback")}">privacy policy</a>.')
     top = f'<h2>{title}</h2>\n<p>{lead}</p>\n' if heading else ''
     return f'''<div class="callback" id="call-me">
-{top}<form class="form" id="callback" novalidate data-api="{esc(BOOKING_API)}" data-lang="{lang}">
+{top}<form class="form" id="callback" novalidate data-api="{esc(BOOKING_API)}" data-lang="{lang}"{f' data-source-tag="{esc(tag)}"' if tag else ''}>
 <div class="row">
 <label>{'Όνομα' if el else 'Name'}<input name="name" autocomplete="name" required maxlength="120"></label>
 <label>{'Τηλέφωνο' if el else 'Phone'}<input name="phone" type="tel" autocomplete="tel" inputmode="tel" required maxlength="40"></label>
 </div>
 <fieldset class="when"><legend>{'Πότε σας βολεύει;' if el else 'When suits you?'}</legend><div class="when__opts">{times}</div></fieldset>
-<label>{'Θέμα' if el else 'Topic'}<select name="topic">{topics}</select></label>
+{f'<label>{"Θέμα" if el else "Topic"}<select name="topic">{topics}</select></label>' if ask_topic else f'<input type="hidden" name="topic" value="{esc(topic)}">'}
 <div class="hp" aria-hidden="true"><label>Leave empty<input name="vc_hp_x" tabindex="-1" autocomplete="off"></label></div>
 <label class="check"><input type="checkbox" name="privacy" required><span>{consent}</span></label>
 <noscript><p class="status err" style="display:block">{'Η φόρμα χρειάζεται JavaScript. Καλέστε στο' if el else 'This form needs JavaScript. Please call'} <a href="tel:{TEL}">{PHONE}</a>.</p></noscript>
 <div class="status" role="status" aria-live="polite"></div>
-<button class="btn btn-primary" type="submit">{ICON['phone']}{'Καλέστε με' if el else 'Call me back'}</button>
+<button class="btn btn-primary" type="submit">{button or (ICON['phone'] + ('Καλέστε με' if el else 'Call me back'))}</button>
 </form>
-<div class="form callback-done" data-callback-done hidden tabindex="-1"><h3>{'Το αίτημα στάλθηκε' if el else 'Your request has been sent'}</h3>
-<p>{'Ευχαριστώ. Θα σας καλέσω στο τηλέφωνο που δώσατε, στο διάστημα που διαλέξατε ή το συντομότερο δυνατό.' if el else 'Thank you. I will call you on the number you gave, in the part of the day you chose or as soon as I can.'}</p></div>
+<div class="form callback-done" data-callback-done hidden tabindex="-1">{done or (f"<h3>{'Το αίτημα στάλθηκε' if el else 'Your request has been sent'}</h3>" + chr(10) + f"<p>{'Ευχαριστώ. Θα σας καλέσω στο τηλέφωνο που δώσατε, στο διάστημα που διαλέξατε ή το συντομότερο δυνατό.' if el else 'Thank you. I will call you on the number you gave, in the part of the day you chose or as soon as I can.'}</p>")}</div>
 </div>'''
 
 def callback_script():
@@ -1651,6 +1650,34 @@ def page_booklet():
 </div></section>
 """ + foot(lang)
 
+GIFT_PDF = '/assets/xmas/gramma-sto-paidi-mou.pdf'
+
+def gift_section():
+    """Christmas gift (owner 30 Nov 14:10/14:39: «να μαζέψω φόρμες… να έχω τηλέφωνα… κάν' το»): the printable «Το γράμμα
+    στο παιδί μου» (tools/xmas/gramma.py). The visitor leaves name and phone and gets the download at once; the request
+    reaches the CRM as a call-back with source …/xristougenna/#gramma. The consent says plainly that he will call after
+    the holidays — nobody is surprised by the call. The PDF itself is not secret (it is a gift); the form is the polite
+    way to ask for a phone number in return."""
+    lang = 'el'
+    pdf = GIFT_PDF
+    done = (f'<h3>Το δώρο σας είναι έτοιμο</h3>\n<p>Ευχαριστώ. Κατεβάστε το, τυπώστε το και γράψτε το με την ησυχία σας.</p>\n'
+            f'<p><a class="btn btn-primary" href="{pdf}" download>{ICON["arrow"]}Κατεβάστε «Το γράμμα στο παιδί μου» (PDF)</a></p>\n'
+            '<p class="hint">Μετά τις γιορτές θα σας πάρω ένα τηλέφωνο για να γνωριστούμε, όπως συμφωνήσαμε. Αν δεν σας βολεύει, πείτε μου απλά «όχι, ευχαριστώ».</p>')
+    consent = ('Συμφωνώ να με καλέσει ο Γιάννης Φαραζής μετά τις γιορτές, για μια σύντομη γνωριμία χωρίς δέσμευση. Το όνομα και το τηλέφωνο καταχωρίζονται '
+               f'στο σύστημα του avrastro.com και στο σύστημα διαχείρισης πελατών του. Δείτε την <a href="{url("privacy", lang, "callback")}">πολιτική απορρήτου</a>.')
+    form = callback_form(lang, heading=False, tag='#gramma', consent=consent, done=done,
+                         button=ICON['arrow'] + 'Θέλω το δώρο', ask_topic=False)
+    return f"""<section class="section" id="dwro"><div class="wrap contact-grid xmas-gift">
+<div>
+<div class="section-head"><hr class="rule"><h2>Ένα δώρο για εσάς: «Το γράμμα στο παιδί μου»</h2></div>
+<p>Τρεις σελίδες για να τυπώσετε και να γράψετε με το χέρι ένα γράμμα στο παιδί σας: τι σας κάνει να γελάτε μαζί του, τι θέλετε να θυμάται, τι του εύχεστε. Το κλείνετε σε φάκελο με την ετικέτα «Να ανοιχτεί στα 18 σου χρόνια».</p>
+<p>Γράφεται σε δέκα λεπτά. Θα το διαβάσει όταν μεγαλώσει.</p>
+<p>Αφήστε το όνομα και το τηλέφωνό σας και το κατεβάζετε αμέσως.</p>
+</div>
+{form}
+</div></section>
+"""
+
 def page_xmas():
     """Christmas 2026 (owner 28–29 Nov: «όχι μόνο like… να φέρω πελάτες κοντά», «ναι, είναι ωραία ιδέα, κάνε τη»): ONE page
     that every Christmas video links to — the film «Λίγα βήματα πίσω» (from 25 Dec, in the red envelope of the doors row),
@@ -1668,7 +1695,7 @@ def page_xmas():
     return h + f"""<section class="page-head on-dark has-media"><div class="wrap"><div class="page-head__text">{crumbs_html(lang, (), 'Χριστούγεννα 2026')}
 <p class="page-head__kicker">Χριστούγεννα 2026 · η ταινία μας</p><h1>Λίγα βήματα πίσω</h1>
 <p class="page-head__lead">Μια ιστορία για την αγάπη, που περνά από γενιά σε γενιά. Η ταινία ανοίγει τα Χριστούγεννα, στις 9 το πρωί. Ως τότε, κάθε απόγευμα στις 6 ανοίγει μια πόρτα.</p>
-<div class="actions"><a class="btn btn-primary" href="#portes">{ICON['arrow']}Δείτε τις πόρτες</a><a class="btn btn-ghost" href="#ianouarios">Η πρόσκληση του Ιανουαρίου</a></div></div>
+<div class="actions"><a class="btn btn-primary" href="#portes">{ICON['arrow']}Δείτε τις πόρτες</a><a class="btn btn-ghost" href="#dwro">Ένα δώρο για εσάς</a></div></div>
 <figure class="page-head__media xmas-still"><img src="/assets/xmas/xristougenna.jpg" alt="Ένα πέτρινο χωριό στο βουνό λίγο πριν ξημερώσει· στην πλατεΐτσα με τη νεραντζιά ανάβει ένα φως" width="1600" height="890"></figure></div></section>
 {doors_section()}
 <section class="section"><div class="wrap xmas-letter">
@@ -1686,8 +1713,9 @@ def page_xmas():
 <div class="actions"><a class="btn btn-primary" href="{url('booking', lang)}">{ICON['cal']}Κλείστε μια πρώτη συζήτηση</a><a class="btn btn-ghost" href="{wa}" rel="noopener">{ICON['wa']}Γράψτε μου στο WhatsApp</a></div>
 <p class="hint">Γενική πληροφόρηση· δεν αποτελεί προσωπική συμβουλή.</p>
 </div>
-{callback_form(lang, title='Ή αφήστε το τηλέφωνό σας', lead='Πείτε μου πότε σας βολεύει και σας καλώ εγώ μετά τις γιορτές. Χωρίς δέσμευση.')}
+<figure class="xmas-gift__thumb"><a href="#dwro"><img src="/assets/xmas/gramma-selida.jpg" alt="Η πρώτη σελίδα του «Γράμματος στο παιδί μου»" width="620" height="877" loading="lazy"></a><figcaption>Το δώρο της χρονιάς: <a href="#dwro">«Το γράμμα στο παιδί μου»</a></figcaption></figure>
 </div></section>
+{gift_section()}
 """ + cta_band(lang) + callback_script() + f'<script src="/assets/js/home.js?v={ASSET_V}" defer></script>' + foot(lang)
 
 def redirect_page(to):

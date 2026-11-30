@@ -68,7 +68,7 @@
     var f = form.elements, when = form.querySelector('input[name=best_time]:checked');
     var data = {
       kind: 'callback', name: f.name.value.trim(), phone: f.phone.value.trim(), topic: f.topic.value, best_time: when ? when.value : '',
-      privacy: f.privacy.checked, vc_hp_x: f.vc_hp_x.value, source: location.origin + location.pathname,
+      privacy: f.privacy.checked, vc_hp_x: f.vc_hp_x.value, source: location.origin + location.pathname + (form.getAttribute('data-source-tag') || ''),
     };
     if (data.name.length < 2 || !data.phone || !data.privacy) return show('err', txt.missing);
     if (!/^[+()\d\s.-]{6,40}$/.test(data.phone)) return show('err', txt.phone);
