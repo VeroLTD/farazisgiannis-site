@@ -1651,6 +1651,7 @@ def page_booklet():
 """ + foot(lang)
 
 GIFT_PDF = '/assets/xmas/gramma-sto-paidi-mou.pdf'
+SANTA_PDF = '/assets/xmas/gramma-ston-agio-vasili.pdf'
 
 def gift_section():
     """Christmas gift (owner 30 Nov 14:10/14:39: «να μαζέψω φόρμες… να έχω τηλέφωνα… κάν' το»): the printable «Το γράμμα
@@ -1660,19 +1661,22 @@ def gift_section():
     way to ask for a phone number in return."""
     lang = 'el'
     pdf = GIFT_PDF
-    done = (f'<h3>Το δώρο σας είναι έτοιμο</h3>\n<p>Ευχαριστώ. Κατεβάστε το, τυπώστε το και γράψτε το με την ησυχία σας.</p>\n'
-            f'<p><a class="btn btn-primary" href="{pdf}" download>{ICON["arrow"]}Κατεβάστε «Το γράμμα στο παιδί μου» (PDF)</a></p>\n'
+    done = (f'<h3>Τα δώρα σας είναι έτοιμα</h3>\n<p>Ευχαριστώ. Κατεβάστε τα, τυπώστε τα και γράψτε τα με την ησυχία σας, εσείς και τα παιδιά.</p>\n'
+            f'<p><a class="btn btn-primary" href="{pdf}" download>{ICON["arrow"]}«Το γράμμα στο παιδί μου» (PDF)</a></p>\n'
+            f'<p><a class="btn btn-ghost" href="{SANTA_PDF}" download>{ICON["arrow"]}«Γράμμα στον Άγιο Βασίλη», για τα μικρά (PDF)</a></p>\n'
             '<p class="hint">Μετά τις γιορτές θα σας πάρω ένα τηλέφωνο για να γνωριστούμε, όπως συμφωνήσαμε. Αν δεν σας βολεύει, πείτε μου απλά «όχι, ευχαριστώ».</p>')
     consent = ('Συμφωνώ να με καλέσει ο Γιάννης Φαραζής μετά τις γιορτές, για μια σύντομη γνωριμία χωρίς δέσμευση. Το όνομα και το τηλέφωνο καταχωρίζονται '
                f'στο σύστημα του avrastro.com και στο σύστημα διαχείρισης πελατών του. Δείτε την <a href="{url("privacy", lang, "callback")}">πολιτική απορρήτου</a>.')
     form = callback_form(lang, heading=False, tag='#gramma', consent=consent, done=done,
-                         button=ICON['arrow'] + 'Θέλω το δώρο', ask_topic=False)
+                         button=ICON['arrow'] + 'Θέλω τα δώρα', ask_topic=False)
     return f"""<section class="section" id="dwro"><div class="wrap contact-grid xmas-gift">
 <div>
-<div class="section-head"><hr class="rule"><h2>Ένα δώρο για εσάς: «Το γράμμα στο παιδί μου»</h2></div>
+<div class="section-head"><hr class="rule"><h2>Δύο δώρα για την οικογένεια</h2>
+<h3>«Το γράμμα στο παιδί μου»</h3></div>
 <p>Τρεις σελίδες για να τυπώσετε και να γράψετε με το χέρι ένα γράμμα στο παιδί σας: τι σας κάνει να γελάτε μαζί του, τι θέλετε να θυμάται, τι του εύχεστε. Το κλείνετε σε φάκελο με την ετικέτα «Να ανοιχτεί στα 18 σου χρόνια».</p>
 <p>Γράφεται σε δέκα λεπτά. Θα το διαβάσει όταν μεγαλώσει.</p>
-<p>Αφήστε το όνομα και το τηλέφωνό σας και το κατεβάζετε αμέσως.</p>
+<p>Και για τα μικρά: <strong>«Γράμμα στον Άγιο Βασίλη»</strong>, με χώρο για ζωγραφιά και ετικέτα για τον φάκελο.</p>
+<p>Αφήστε το όνομα και το τηλέφωνό σας και τα κατεβάζετε αμέσως.</p>
 </div>
 {form}
 </div></section>
@@ -1695,7 +1699,7 @@ def page_xmas():
     return h + f"""<section class="page-head on-dark has-media"><div class="wrap"><div class="page-head__text">{crumbs_html(lang, (), 'Χριστούγεννα 2026')}
 <p class="page-head__kicker">Χριστούγεννα 2026 · η ταινία μας</p><h1>Λίγα βήματα πίσω</h1>
 <p class="page-head__lead">Μια ιστορία για την αγάπη, που περνά από γενιά σε γενιά. Η ταινία ανοίγει τα Χριστούγεννα, στις 9 το πρωί. Ως τότε, κάθε απόγευμα στις 6 ανοίγει μια πόρτα.</p>
-<div class="actions"><a class="btn btn-primary" href="#portes">{ICON['arrow']}Δείτε τις πόρτες</a><a class="btn btn-ghost" href="#dwro">Ένα δώρο για εσάς</a></div></div>
+<div class="actions"><a class="btn btn-primary" href="#portes">{ICON['arrow']}Δείτε τις πόρτες</a><a class="btn btn-ghost" href="#dwro">Δύο δώρα για την οικογένεια</a></div></div>
 <figure class="page-head__media xmas-still"><img src="/assets/xmas/xristougenna.jpg" alt="Ένα πέτρινο χωριό στο βουνό λίγο πριν ξημερώσει· στην πλατεΐτσα με τη νεραντζιά ανάβει ένα φως" width="1600" height="890"></figure></div></section>
 {doors_section()}
 <section class="section"><div class="wrap xmas-letter">
