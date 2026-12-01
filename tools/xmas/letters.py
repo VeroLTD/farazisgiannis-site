@@ -288,8 +288,8 @@ def santa_letter():
     band = village(600, 170).replace('</svg>', sleigh + '</svg>')
     p1 = f"""<section class="page" style="background:repeating-linear-gradient(45deg,{RED} 0 5mm,#fffaf2 5mm 10mm)">
 <div style="position:absolute;inset:7mm;background:radial-gradient(120% 80% at 50% 0%,#fffdf8 0%,#fbf4e6 100%);border-radius:5mm;overflow:hidden">
-<div style="position:absolute;left:0;right:0;top:0;height:46mm">{band}</div>
-<div style="position:absolute;inset:50mm 13mm 9mm;display:flex;flex-direction:column">
+<div style="position:absolute;left:0;right:0;top:0;height:60mm;background:url('file:///home/claude/xmas/gift/santa_band.jpg') center/cover no-repeat"></div>
+<div style="position:absolute;inset:63mm 13mm 9mm;display:flex;flex-direction:column">
 <div style="font:800 25pt/1.1 Comm;text-align:center;letter-spacing:.3mm">{title('Αγαπητέ Άγιε Βασίλη,')}</div>
 <div class="inline" style="font:600 13pt Comm;margin-top:6mm"><span>Με λένε</span><span class="blank"></span><span>και είμαι</span><span class="blank s"></span><span>χρονών.</span></div>
 {ask('star', GRN, 'Φέτος ήμουν καλό παιδί γιατί:')}{lines(2)}
