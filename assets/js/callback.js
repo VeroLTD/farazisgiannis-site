@@ -11,20 +11,20 @@
   var txt = el ? {
     missing: 'Γράψτε το όνομά σας και ένα τηλέφωνο, και τσεκάρετε τη συγκατάθεση.',
     phone: 'Το τηλέφωνο δεν φαίνεται σωστό. Χρησιμοποιήστε μόνο αριθμούς, κενά και +.',
-    rate: 'Έχουν σταλεί πολλά αιτήματα. Δοκιμάστε ξανά σε μία ώρα ή καλέστε στο +357 97 840941.',
-    failed: 'Το αίτημα δεν στάλθηκε. Καλέστε στο +357 97 840941 ή στείλτε μήνυμα στο WhatsApp.',
+    rate: 'Έχουν σταλεί πολλά αιτήματα. Δοκιμάστε ξανά σε μία ώρα ή καλέστε στο +357 99 310341.',
+    failed: 'Το αίτημα δεν στάλθηκε. Καλέστε στο +357 99 310341 ή στείλτε μήνυμα στο WhatsApp.',
     sending: 'Αποστολή…',
   } : RU ? {
     missing: 'Укажите имя и телефон и отметьте согласие.',
     phone: 'Похоже, телефон указан неверно. Используйте только цифры, пробелы и +.',
-    rate: 'Отправлено слишком много запросов. Попробуйте через час или позвоните по номеру +357 97 840941.',
-    failed: 'Запрос не отправлен. Позвоните по номеру +357 97 840941 или напишите в WhatsApp.',
+    rate: 'Отправлено слишком много запросов. Попробуйте через час или позвоните по номеру +357 99 310341.',
+    failed: 'Запрос не отправлен. Позвоните по номеру +357 99 310341 или напишите в WhatsApp.',
     sending: 'Отправляем…',
   } : {
     missing: 'Please give your name and a phone number, and tick the consent box.',
     phone: 'That phone number does not look right. Use only digits, spaces and +.',
-    rate: 'Too many requests have been sent. Try again in an hour or call +357 97 840941.',
-    failed: 'The request was not sent. Please call +357 97 840941 or send a WhatsApp message.',
+    rate: 'Too many requests have been sent. Try again in an hour or call +357 99 310341.',
+    failed: 'The request was not sent. Please call +357 99 310341 or send a WhatsApp message.',
     sending: 'Sending…',
   };
   var status = form.querySelector('.status'), submit = form.querySelector('button[type=submit]');

@@ -3,7 +3,7 @@
 
 Content follows the owner's brief of 10 Oct 2026 (FARAZIS_GIANNIS_CLAUDE_WEBSITE_BRIEF_UPDATED_2026-10-10.md):
 insurance work only; career since 2024; Nicosia, all of Cyprus; Greek and English; only the professional mobile
-+357 97 840941 (office +357 22 124867 approved); Eurolife ONLY in the contact section; no e-mail published; the
++357 99 310341 (office +357 22 124867 approved); Eurolife ONLY in the contact section; no e-mail published; the
 contact form is e-mailed by the owner's own server (app.avrastro.com/v1/enquiry) and not stored; no analytics, no
 cookies. Design v2 (owner feedback 10 Oct 22:25): full logo in the header (no name text beside it), a photo for every
 topic (CC0 photos from the AVRASTRO library, assets/img/photos/CREDITS.md), richer layout in AVRASTRO's quality.
@@ -21,9 +21,9 @@ OUT = os.path.join(ROOT, 'site')
 BASE = 'https://farazisgiannis.com'
 UPDATED = '2026-10-14'   # privacy page "last updated" (call-back requests added 14 Oct 2026)
 ASSET_V = '2026-11-30'   # cache key of site.css / site.js, and the sitemap date (ideas track pages added 14 Oct 2026)
-PHONE = '+357 97 840941'; TEL = '+35797840941'
+PHONE = '+357 99 310341'; TEL = '+35799310341'
 OFFICE = '+357 22 124867'; OFFICE_TEL = '+35722124867'
-WHATSAPP = 'https://wa.me/35797840941'
+WHATSAPP = 'https://wa.me/35799310341'
 LINKEDIN = 'https://www.linkedin.com/in/giannis-farazis-209221350/'
 AVRASTRO = 'https://avrastro.com'
 ENQUIRY = 'https://app.avrastro.com/v1/enquiry'
@@ -728,8 +728,8 @@ def link_cards(lang, items):
 def page_home(lang):
     el = lang == 'el'
     title = 'Γιάννης Φαραζής, Ασφαλιστικός Σύμβουλος στη Λευκωσία' if el else 'Giannis Farazis, Insurance Advisor in Nicosia, Cyprus'
-    desc = ('Ασφάλεια ζωής, υγείας, σύνταξη, αποταμίευση και σπουδές παιδιών. Προσωπική καθοδήγηση σε όλη την Κύπρο, στα Ελληνικά και Αγγλικά. +357 97 840941.' if el
-            else 'Life and health cover, retirement, savings and children’s education. Personal guidance across Cyprus, in Greek and English. +357 97 840941.')
+    desc = ('Ασφάλεια ζωής, υγείας, σύνταξη, αποταμίευση και σπουδές παιδιών. Προσωπική καθοδήγηση σε όλη την Κύπρο, στα Ελληνικά και Αγγλικά. +357 99 310341.' if el
+            else 'Life and health cover, retirement, savings and children’s education. Personal guidance across Cyprus, in Greek and English. +357 99 310341.')
     # 26 Nov 2026 (owner): the guides get pictures, like the subjects — the same arch cards, in the same row. A photo of the
     # site stands on one page only, so these are stills of our own short films (people digitally created, as said on the page).
     still = {'life-cover': ('family', 44, 'Ένα παιδάκι κάνει τα πρώτα του βήματα προς τη μητέρα του', 'A toddler taking first steps towards a mother'),
@@ -958,7 +958,7 @@ def page_guides(lang):
 
 def page_contact(lang):
     title = {'el': 'Επικοινωνία: Γιάννης Φαραζής, Ασφαλιστικός Σύμβουλος', 'en': 'Contact Giannis Farazis, Insurance Advisor'}[lang]
-    desc = {'el': 'Κινητό +357 97 840941, γραφείο +357 22 124867, WhatsApp ή φόρμα επικοινωνίας. Εξυπηρέτηση σε όλη την Κύπρο, Ελληνικά και Αγγλικά.', 'en': 'Mobile +357 97 840941, office +357 22 124867, WhatsApp or the contact form. Serving clients across Cyprus, in Greek and English.'}[lang]
+    desc = {'el': 'Κινητό +357 99 310341, γραφείο +357 22 124867, WhatsApp ή φόρμα επικοινωνίας. Εξυπηρέτηση σε όλη την Κύπρο, Ελληνικά και Αγγλικά.', 'en': 'Mobile +357 99 310341, office +357 22 124867, WhatsApp or the contact form. Serving clients across Cyprus, in Greek and English.'}[lang]
     topics = {'el': ['Ασφάλεια ζωής', 'Υγεία', 'Ατύχημα', 'Σύνταξη', 'Αποταμίευση / επενδυτικά', 'Παιδί και σπουδές', 'Προστασία δανείου', 'Επιχείρηση / ομαδικά', 'Επανεξέταση συμβολαίων', 'Κάτι άλλο'],
               'en': ['Life insurance', 'Health', 'Accident', 'Retirement', 'Savings / investment-linked', 'Children and education', 'Loan protection', 'Business / group', 'Policy review', 'Something else']}[lang]
     opts = ''.join(f'<option>{esc(t)}</option>' for t in topics)
@@ -1570,7 +1570,7 @@ def page_privacy(lang):
     el = lang == 'el'
     title = 'Πολιτική απορρήτου' if el else 'Privacy policy'
     desc = 'Ποια στοιχεία συλλέγουν οι φόρμες του ιστότοπου, γιατί, για πόσο, και τα δικαιώματά σας. Χωρίς cookies και χωρίς εργαλεία παρακολούθησης.' if el else 'What the forms on this website collect, why, for how long, and your rights. No cookies and no tracking tools.'
-    body = '''<p>Υπεύθυνος επεξεργασίας είναι ο Γιάννης Φαραζής, Ασφαλιστικός Σύμβουλος, Λευκωσία (τηλ. +357 97 840941).</p>
+    body = '''<p>Υπεύθυνος επεξεργασίας είναι ο Γιάννης Φαραζής, Ασφαλιστικός Σύμβουλος, Λευκωσία (τηλ. +357 99 310341).</p>
 <h2>Τι συλλέγουμε και γιατί</h2>
 <p>Μόνο ό,τι γράφετε στις φόρμες. Στη φόρμα επικοινωνίας: ονοματεπώνυμο, τηλέφωνο ή e-mail, θέμα και μήνυμα. Τα χρησιμοποιούμε μόνο για να απαντήσουμε στο αίτημά σας. Νομική βάση είναι η συγκατάθεσή σας και τα βήματα που ζητάτε πριν από μια πιθανή σύμβαση.</p>
 <h2>Πώς ταξιδεύουν τα στοιχεία</h2>
@@ -1585,7 +1585,7 @@ def page_privacy(lang):
 <h2>Cookies και στατιστικά</h2>
 <p>Ο ιστότοπος δεν χρησιμοποιεί cookies, Google Analytics ή άλλα εργαλεία παρακολούθησης, και δεν φορτώνει γραμματοσειρές ή σενάρια από τρίτους.</p>
 <h2>Τα δικαιώματά σας</h2>
-<p>Μπορείτε να ζητήσετε πρόσβαση, διόρθωση ή διαγραφή των στοιχείων σας, να ανακαλέσετε τη συγκατάθεσή σας ή να αντιταχθείτε στην επεξεργασία, καλώντας στο +357 97 840941. Μπορείτε επίσης να υποβάλετε καταγγελία στον Επίτροπο Προστασίας Δεδομένων Προσωπικού Χαρακτήρα (<a href="https://www.dataprotection.gov.cy/" rel="noopener">www.dataprotection.gov.cy</a>).</p>''' if el else '''<p>The controller is Giannis Farazis, Insurance Advisor, Nicosia (tel. +357 97 840941).</p>
+<p>Μπορείτε να ζητήσετε πρόσβαση, διόρθωση ή διαγραφή των στοιχείων σας, να ανακαλέσετε τη συγκατάθεσή σας ή να αντιταχθείτε στην επεξεργασία, καλώντας στο +357 99 310341. Μπορείτε επίσης να υποβάλετε καταγγελία στον Επίτροπο Προστασίας Δεδομένων Προσωπικού Χαρακτήρα (<a href="https://www.dataprotection.gov.cy/" rel="noopener">www.dataprotection.gov.cy</a>).</p>''' if el else '''<p>The controller is Giannis Farazis, Insurance Advisor, Nicosia (tel. +357 99 310341).</p>
 <h2>What we collect and why</h2>
 <p>Only what you write in the forms. In the contact form: your name, phone or e-mail, topic and message. We use it only to reply to your request. The legal basis is your consent and the steps you ask for before a possible contract.</p>
 <h2>How your details travel</h2>
@@ -1600,7 +1600,7 @@ def page_privacy(lang):
 <h2>Cookies and statistics</h2>
 <p>This website uses no cookies, no Google Analytics and no other tracking tools, and loads no fonts or scripts from third parties.</p>
 <h2>Your rights</h2>
-<p>You can ask for access to, correction or erasure of your details, withdraw your consent or object to processing by calling +357 97 840941. You can also complain to the Cyprus Commissioner for Personal Data Protection (<a href="https://www.dataprotection.gov.cy/" rel="noopener">www.dataprotection.gov.cy</a>).</p>'''
+<p>You can ask for access to, correction or erasure of your details, withdraw your consent or object to processing by calling +357 99 310341. You can also complain to the Cyprus Commissioner for Personal Data Protection (<a href="https://www.dataprotection.gov.cy/" rel="noopener">www.dataprotection.gov.cy</a>).</p>'''
     upd = f'<p class="note">{"Τελευταία ενημέρωση" if el else "Last updated"}: {UPDATED}</p>'
     return head(lang, 'privacy', title, desc) + page_head(title, desc, lang=lang) + f'<section class="section"><div class="wrap prose">{body}{upd}</div></section>' + foot(lang)
 

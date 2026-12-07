@@ -11,7 +11,7 @@ from playwright.sync_api import sync_playwright
 
 FONTS = 'file:///home/claude/farazisgiannis-site/assets/fonts/'
 LOGO = 'file:///home/claude/farazisgiannis-site/assets/img/gf-logo.png'
-SIGN = 'Γιάννης Φαραζής · Ασφαλιστικός Σύμβουλος · 97 840 941 · farazisgiannis.com'
+SIGN = 'Γιάννης Φαραζής · Ασφαλιστικός Σύμβουλος · 99 310 341 · farazisgiannis.com'
 
 CSS = f"""
 @font-face {{ font-family: Didot; src: url('{FONTS}GFSDidot-Regular.woff'); }}

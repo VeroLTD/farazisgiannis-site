@@ -75,7 +75,7 @@ def card(title, kicker, path):
     y = 150 if len(lines) > 2 else 190
     for ln in lines:
         draw_text(d, (72, y), ln, disp, (255, 255, 255)); y += 80
-    draw_text(d, (72, H - 86), 'farazisgiannis.com  ·  +357 97 840941', foot, (201, 213, 228))
+    draw_text(d, (72, H - 86), 'farazisgiannis.com  ·  +357 99 310341', foot, (201, 213, 228))
     im.save(path, 'JPEG', quality=86, optimize=True, progressive=True)
 
 def main():

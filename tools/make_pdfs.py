@@ -74,9 +74,9 @@ T = {
     'name': {'el': 'Γιάννης Φαραζής', 'en': 'Giannis Farazis', 'ru': 'Яннис Фаразис'},
     'role': {'el': 'Ασφαλιστικός Σύμβουλος κλάδου ζωής · Αρ. Μητρώου ΥΕΑΕ 7854', 'en': 'Life insurance advisor · ICCS Reg. No. 7854',
              'ru': 'Консультант по страхованию жизни · рег. № ICCS 7854'},
-    'rows': {'el': [('Κινητό', '+357 97 840941'), ('Γραφείο', '+357 22 124867'), ('Διεύθυνση', 'Λεωφόρος Στροβόλου 124Γ, 5ος όροφος, Λευκωσία'), ('Ιστότοπος', 'farazisgiannis.com')],
-             'en': [('Mobile', '+357 97 840941'), ('Office', '+357 22 124867'), ('Address', '124C Strovolou Avenue, 5th floor, Nicosia'), ('Website', 'farazisgiannis.com')],
-             'ru': [('Мобильный', '+357 97 840941'), ('Офис', '+357 22 124867'), ('Адрес', 'проспект Строволу 124C, 5-й этаж, Никосия'), ('Сайт', 'farazisgiannis.com')]},
+    'rows': {'el': [('Κινητό', '+357 99 310341'), ('Γραφείο', '+357 22 124867'), ('Διεύθυνση', 'Λεωφόρος Στροβόλου 124Γ, 5ος όροφος, Λευκωσία'), ('Ιστότοπος', 'farazisgiannis.com')],
+             'en': [('Mobile', '+357 99 310341'), ('Office', '+357 22 124867'), ('Address', '124C Strovolou Avenue, 5th floor, Nicosia'), ('Website', 'farazisgiannis.com')],
+             'ru': [('Мобильный', '+357 99 310341'), ('Офис', '+357 22 124867'), ('Адрес', 'проспект Строволу 124C, 5-й этаж, Никосия'), ('Сайт', 'farazisgiannis.com')]},
     'notes': {'el': 'Σημειώσεις', 'en': 'Notes', 'ru': 'Заметки'},
     'scan': {'el': 'Σαρώστε για όλους τους οδηγούς', 'en': 'Scan for all the guides', 'ru': 'Отсканируйте, чтобы открыть все гиды'},
     # the Guides page in each language (build.py SLUGS 'guides'); the Russian edition is not public yet (build.py

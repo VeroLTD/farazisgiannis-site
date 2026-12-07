@@ -14,8 +14,8 @@
     email: el ? 'Το e-mail δεν φαίνεται σωστό. Ελέγξτε το και ξαναδοκιμάστε.' : 'That e-mail address does not look right. Please check it.',
     phone: el ? 'Το τηλέφωνο δεν φαίνεται σωστό. Χρησιμοποιήστε μόνο αριθμούς, κενά και +.' : 'That phone number does not look right. Use only digits, spaces and +.',
     consent: el ? 'Τσεκάρετε τη συγκατάθεση ώστε να μπορώ να επικοινωνήσω μαζί σας.' : 'Please tick the consent box so I can contact you.',
-    rate_limited: el ? 'Έχουν σταλεί πολλά μηνύματα. Δοκιμάστε ξανά σε μία ώρα ή καλέστε στο +357 97 840941.' : 'Too many messages have been sent. Try again in an hour or call +357 97 840941.',
-    failed: el ? 'Το μήνυμα δεν στάλθηκε. Καλέστε στο +357 97 840941 ή στείλτε μήνυμα στο WhatsApp.' : 'The message was not sent. Please call +357 97 840941 or send a WhatsApp message.',
+    rate_limited: el ? 'Έχουν σταλεί πολλά μηνύματα. Δοκιμάστε ξανά σε μία ώρα ή καλέστε στο +357 99 310341.' : 'Too many messages have been sent. Try again in an hour or call +357 99 310341.',
+    failed: el ? 'Το μήνυμα δεν στάλθηκε. Καλέστε στο +357 99 310341 ή στείλτε μήνυμα στο WhatsApp.' : 'The message was not sent. Please call +357 99 310341 or send a WhatsApp message.',
     ok: el ? 'Ευχαριστώ. Το μήνυμά σας στάλθηκε και θα σας καλέσω σύντομα.' : 'Thank you. Your message has been sent and I will call you soon.',
     sending: el ? 'Αποστολή…' : 'Sending…',
   };
@@ -24,8 +24,8 @@
     email: 'Похоже, e-mail указан неверно. Проверьте его.',
     phone: 'Похоже, телефон указан неверно. Используйте только цифры, пробелы и +.',
     consent: 'Отметьте согласие, чтобы я мог с вами связаться.',
-    rate_limited: 'Отправлено слишком много сообщений. Попробуйте через час или позвоните по номеру +357 97 840941.',
-    failed: 'Сообщение не отправлено. Позвоните по номеру +357 97 840941 или напишите в WhatsApp.',
+    rate_limited: 'Отправлено слишком много сообщений. Попробуйте через час или позвоните по номеру +357 99 310341.',
+    failed: 'Сообщение не отправлено. Позвоните по номеру +357 99 310341 или напишите в WhatsApp.',
     ok: 'Спасибо. Ваше сообщение отправлено, я скоро перезвоню.',
     sending: 'Отправляем…',
   };

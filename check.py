@@ -8,7 +8,7 @@ import os, re, sys
 from collections import defaultdict
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'site')
 PREFIX = os.environ.get('SITE_PREFIX', '').rstrip('/')
-APPROVED = {'35797840941', '35722124867'}
+APPROVED = {'35799310341', '35722124867'}
 # general insurance (car, travel, home contents/buildings as a product, business general cover): never on this site
 GENERAL = re.compile(r'(?i)car insurance|motor insurance|travel insurance|home insurance|contents insurance|liability insurance|'
                      r'ασφάλεια αυτοκινήτου|ασφάλιση αυτοκινήτου|ταξιδιωτική ασφάλ|ασφάλεια (?:του )?περιεχομένου|αστική ευθύνη|'
