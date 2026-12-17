@@ -776,3 +776,7 @@ p { margin: 0 0 1em; max-width: 68ch; }
 .sky-me .actions { justify-content: center; }
 .sky-words { color: var(--muted); font-size: .86rem; margin-top: 1.4rem; }
 .sky-check [data-sky-done][hidden] { display: none; }
+.sky-photo img { object-position: 50% 62%; }
+.sky-photo figcaption { text-align: center; font-family: var(--display); font-style: italic; color: #e7d3a8; font-size: .98rem; margin-top: .9rem; opacity: .9; }
+.sky-photo::before { bottom: 2.4rem; }
+.page-head__media.sky-photo img { aspect-ratio: 4 / 3; max-height: none; object-position: 50% 50%; }

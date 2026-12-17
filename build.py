@@ -1677,10 +1677,12 @@ def page_skylloura():
     kids = ''.join(f'<label class="when__opt"><input type="radio" name="children" value="{v}"><span>{v}</span></label>' for v in ('1', '2', '3', '4+'))
     interests = ''.join(f'<label class="when__opt"><input type="checkbox" name="interest" value="{esc(v)}"><span>{esc(v)}</span></label>' for v in SKYLLOURA_INTERESTS)
     times = ''.join(f'<label class="when__opt"><input type="radio" name="when" value="{v}"><span>{v}</span></label>' for v in ('Πρωί', 'Απόγευμα', 'Βράδυ'))
-    return h + f"""<section class="page-head on-dark sky-head"><div class="wrap"><div class="page-head__text">
+    return h + f"""<section class="page-head on-dark has-media sky-head"><div class="wrap"><div class="page-head__text">
 <p class="page-head__kicker">Για τις οικογένειες της Σκυλλούρας</p><h1>Με αγάπη για τη Σκυλλούρα</h1>
 <p class="page-head__lead">Καλή χρονιά 2027. Και του χρόνου στο χωριό.</p></div>
-<div class="page-head__deco" aria-hidden="true">{LINES}</div></div></section>
+<figure class="page-head__media sky-photo"><picture><source type="image/webp" srcset="/assets/skylloura/ekklisia-prin-1974-640.webp 640w, /assets/skylloura/ekklisia-prin-1974-1100.webp 1100w" sizes="(max-width: 860px) 100vw, 520px">
+<img src="/assets/skylloura/ekklisia-prin-1974-1100.jpg" srcset="/assets/skylloura/ekklisia-prin-1974-640.jpg 640w, /assets/skylloura/ekklisia-prin-1974-1100.jpg 1100w" sizes="(max-width: 860px) 100vw, 520px" alt="Η εκκλησία της Σκυλλούρας με το καμπαναριό της, σε φωτογραφία πριν το 1974" width="1100" height="821" fetchpriority="high"></picture>
+<figcaption>Η εκκλησία της Σκυλλούρας, πριν το 1974</figcaption></figure></div></section>
 <section class="section"><div class="wrap booklet-parents sky-note">
 <div class="section-head"><hr class="rule"><h2>Λίγα λόγια από τον Γιάννη</h2></div>
 <p>Χάρηκα πολύ που ήμουν μαζί σας στη Χριστουγεννιάτικη Γιορτή της Σκυλλούρας. Ευχαριστώ θερμά το Κοινοτικό Συμβούλιο και το σωματείο Εθνική Σκυλλούρας για τη φιλοξενία.</p>
