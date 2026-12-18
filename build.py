@@ -60,6 +60,7 @@ SLUGS = {
     'booklet': {'el': 'mikra-xeria', 'en': 'mikra-xeria'},   # Greek only (page_booklet)
     'xmas': {'el': 'xristougenna', 'en': 'xristougenna'},   # Greek only (page_xmas)
     'gifts': {'el': 'xristougenna/dora', 'en': 'xristougenna/dora'},   # Greek only (page_gifts)
+    'skylloura': {'el': 'skylloura', 'en': 'skylloura'},   # Greek only, linked from nowhere (page_skylloura)
 }
 NAV = ['about', 'solutions', 'how', 'guides', 'contact']
 T = {
@@ -1651,6 +1652,82 @@ def page_booklet():
 </div></section>
 """ + foot(lang)
 
+# ------------------------------------------------------------------ Σκυλλούρα, 3 Jan 2027
+# Owner, 17 Dec 2026: at the Christmas celebration of the Skylloura community (3 Jan 2027, Crocolino, Pano Lakatamia;
+# organised by the club Ethniki Skyllouras and the Community Council) every child gets a money box with one euro and a
+# tag whose QR code opens https://farazisgiannis.com/skylloura. Greek only; on purpose in NO menu, footer list or guide
+# page (only the QR leads here), but indexed and in the sitemap so a search for the village finds it. Warm and
+# communal, not an advert: no prices, offers, returns or product names. The form goes the way of «Πάρτε με τηλέφωνο»
+# (assets/js/skylloura.js → avrastro.com /contact, kind callback): stored there, e-mailed to the advisor, in the CRM
+# inbox as a call task; its message carries the campaign and every answer. No children's names, no health details.
+SKYLLOURA_INTERESTS = ['Αποταμίευση για σπουδές', 'Υγεία', 'Προστασία οικογένειας (ζωή)', 'Σύνταξη', 'Απλώς μια κουβέντα']
+SKYLLOURA_CONSENT = 'Συμφωνώ να επικοινωνήσει μαζί μου ο Γιάννης Φαραζής για τον έλεγχο κάλυψης. Τα στοιχεία μου δεν θα δοθούν σε τρίτους.'
+
+def page_skylloura():
+    import re
+    lang = 'el'
+    title = 'Σκυλλούρα: για τις οικογένειες του χωριού | Γιάννης Φαραζής'
+    desc = ('Με αγάπη για την κοινότητα της Σκυλλούρας. Τρεις απλές ιδέες για το μέλλον των παιδιών μας '
+            'και δωρεάν οικογενειακός έλεγχος κάλυψης με τον Γιάννη Φαραζή.')
+    h = head(lang, 'skylloura', title, desc)
+    h = re.sub(r'<link rel="alternate" hreflang="[^"]+" href="[^"]+">\n', '', h)      # one language: no alternates,
+    h = re.sub(r'<a class="lang" [^>]+>[^<]+</a>', '', h)                               # no language switch
+    h = h.replace('<meta property="og:title" content="' + esc(title) + '">', '<meta property="og:title" content="Με αγάπη για τη Σκυλλούρα | Γιάννης Φαραζής">')
+    h = h.replace('<meta property="og:description" content="' + esc(desc) + '">', '<meta property="og:description" content="Τρεις απλές ιδέες για το μέλλον των παιδιών μας και δωρεάν οικογενειακός έλεγχος κάλυψης.">')
+    kids = ''.join(f'<label class="when__opt"><input type="radio" name="children" value="{v}"><span>{v}</span></label>' for v in ('1', '2', '3', '4+'))
+    interests = ''.join(f'<label class="when__opt"><input type="checkbox" name="interest" value="{esc(v)}"><span>{esc(v)}</span></label>' for v in SKYLLOURA_INTERESTS)
+    times = ''.join(f'<label class="when__opt"><input type="radio" name="when" value="{v}"><span>{v}</span></label>' for v in ('Πρωί', 'Απόγευμα', 'Βράδυ'))
+    return h + f"""<section class="page-head on-dark has-media sky-head"><div class="wrap"><div class="page-head__text">
+<p class="page-head__kicker">Για τις οικογένειες της Σκυλλούρας</p><h1>Με αγάπη για τη Σκυλλούρα</h1>
+<p class="page-head__lead">Καλή χρονιά 2027. Και του χρόνου στο χωριό.</p></div>
+<figure class="page-head__media sky-photo"><picture><source type="image/webp" srcset="/assets/skylloura/ekklisia-prin-1974-640.webp 640w, /assets/skylloura/ekklisia-prin-1974-1100.webp 1100w" sizes="(max-width: 860px) 100vw, 520px">
+<img src="/assets/skylloura/ekklisia-prin-1974-1100.jpg" srcset="/assets/skylloura/ekklisia-prin-1974-640.jpg 640w, /assets/skylloura/ekklisia-prin-1974-1100.jpg 1100w" sizes="(max-width: 860px) 100vw, 520px" alt="Η εκκλησία της Σκυλλούρας με το καμπαναριό της, σε φωτογραφία πριν το 1974" width="1100" height="821" fetchpriority="high"></picture>
+<figcaption>Η εκκλησία της Σκυλλούρας, πριν το 1974</figcaption></figure></div></section>
+<section class="section"><div class="wrap booklet-parents sky-note">
+<div class="section-head"><hr class="rule"><h2>Λίγα λόγια από τον Γιάννη</h2></div>
+<p>Χάρηκα πολύ που ήμουν μαζί σας στη Χριστουγεννιάτικη Γιορτή της Σκυλλούρας. Ευχαριστώ θερμά το Κοινοτικό Συμβούλιο και το σωματείο Εθνική Σκυλλούρας για τη φιλοξενία.</p>
+<p>Ο κουμπαράς που πήρε το παιδί σας κρύβει μια απλή ιδέα: κάθε μεγάλο όνειρο ξεκινά με το πρώτο ευρώ. Εδώ θα βρείτε τρεις απλές σκέψεις για το μέλλον των παιδιών μας. Κι αν θέλετε, είμαι εδώ για μια κουβέντα, χωρίς καμία υποχρέωση.</p>
+<p class="booklet-sign">Γιάννης Φαραζής</p>
+</div></section>
+<section class="section tint"><div class="wrap">
+<div class="section-head"><hr class="rule"><h2>Τρεις απλές ιδέες για το μέλλον των παιδιών</h2></div>
+<ol class="booklet-steps sky-ideas">
+<li><b>Ξεκινήστε νωρίς</b><span>Ο χρόνος είναι ο καλύτερος σύμμαχος. Ένα μικρό, σταθερό ποσό που ξεκινά από τώρα μπορεί να κάνει μεγάλη διαφορά όταν το παιδί μεγαλώσει.</span></li>
+<li><b>Ξεχωριστό «ταμείο» για τις σπουδές</b><span>Τα χρήματα για το μέλλον του παιδιού καλό είναι να μη μπερδεύονται με τα έξοδα του σπιτιού, για να μην «εξαφανίζονται» στην πρώτη ανάγκη.</span></li>
+<li><b>Προστατέψτε πρώτα αυτό που τα στηρίζει όλα</b><span>Τα σχέδια για τα παιδιά στηρίζονται στην υγεία και στο εισόδημα των γονιών. Μια σωστή κάλυψη κρατά τα σχέδια όρθια, ό,τι κι αν συμβεί.</span></li>
+</ol>
+</div></section>
+<section class="section" id="elegxos"><div class="wrap sky-check">
+<div class="section-head"><hr class="rule"><h2>Δωρεάν οικογενειακός έλεγχος κάλυψης</h2></div>
+<p class="sky-lead">Μια χαλαρή κουβέντα 20–30 λεπτών, από κοντά ή στο τηλέφωνο. Βλέπουμε μαζί τι έχετε ήδη, τι λείπει και τι ταιριάζει στην οικογένειά σας. Χωρίς υποχρέωση και χωρίς πίεση.</p>
+<form class="form" id="skylloura" novalidate data-api="{esc(BOOKING_API)}" data-source-tag="#skylloura-2027">
+<div class="row">
+<label>Ονοματεπώνυμο<input name="name" autocomplete="name" required maxlength="120"></label>
+<label>Τηλέφωνο<input name="phone" type="tel" autocomplete="tel" inputmode="tel" required maxlength="40" placeholder="99 123456"></label>
+</div>
+<label>Email <span class="hint">(προαιρετικό)</span><input name="email" type="email" autocomplete="email" maxlength="120"></label>
+<fieldset class="when"><legend>Πόσα παιδιά έχετε;</legend><div class="when__opts sky-4">{kids}</div></fieldset>
+<label>Ηλικίες παιδιών <span class="hint">(προαιρετικό)</span><input name="ages" maxlength="60" placeholder="π.χ. 3 και 7"></label>
+<fieldset class="when"><legend>Τι σας ενδιαφέρει;</legend><div class="when__opts sky-wrap">{interests}</div></fieldset>
+<fieldset class="when"><legend>Πότε βολεύει να σας καλέσω;</legend><div class="when__opts">{times}</div></fieldset>
+<label>Σχόλιο <span class="hint">(προαιρετικό)</span><textarea name="comment" maxlength="1500" rows="3"></textarea></label>
+<div class="hp" aria-hidden="true"><label>Leave empty<input name="vc_hp_x" tabindex="-1" autocomplete="off"></label></div>
+<label class="check"><input type="checkbox" name="privacy" required><span>{SKYLLOURA_CONSENT} <a href="{url('privacy', lang)}">Πολιτική απορρήτου</a></span></label>
+<noscript><p class="status err" style="display:block">Η φόρμα χρειάζεται JavaScript. Καλέστε στο <a href="tel:{TEL}">{PHONE}</a>.</p></noscript>
+<div class="status" role="status" aria-live="polite"></div>
+<button class="btn btn-primary" type="submit">Θέλω τον δωρεάν έλεγχο</button>
+</form>
+<div class="form callback-done" data-sky-done hidden tabindex="-1"><h3>Ευχαριστώ πολύ!</h3><p>Θα σας καλέσω μέσα στις επόμενες μέρες. Καλή χρονιά! — Γιάννης</p></div>
+</div></section>
+<section class="section tint"><div class="wrap sky-me">
+<p class="booklet-sign">Γιάννης Φαραζής<small>Ασφαλιστικός Σύμβουλος · <a href="tel:{TEL}">{PHONE}</a></small></p>
+<p class="sky-motto">Μαζί σου κάθε στιγμή</p>
+{actions(lang, book=False)}
+<p class="sky-words">Σκυλλούρα · Skylloura · Εθνική Σκυλλούρας · Χριστουγεννιάτικη Γιορτή στη Λακατάμεια, 3 Ιανουαρίου 2027</p>
+</div></section>
+<script src="/assets/js/skylloura.js?v={ASSET_V}" defer></script>
+""" + foot(lang)
+
 GIFT_PDF = '/assets/xmas/gramma-sto-paidi-mou.pdf'
 SANTA_PDF = '/assets/xmas/gramma-ston-agio-vasili.pdf'
 
@@ -1866,6 +1943,9 @@ def main():
     if RU_MISSING: print('Russian: not yet translated:', len(RU_MISSING), '→', sorted(RU_MISSING)[:8])
     write('mikra-xeria/index.html', page_booklet()); urls.append(('booklet', 'el', '/mikra-xeria/'))   # Greek only
     if XMAS: write('xristougenna/index.html', with_print_qr(page_xmas(), '/xristougenna/')); urls.append(('xmas', 'el', '/xristougenna/'))   # Greek only
+    # Σκυλλούρα (3 Jan 2027): Greek only, in no menu; the QR on the money boxes opens /skylloura (Pages adds the slash)
+    write('skylloura/index.html', with_print_qr(page_skylloura(), '/skylloura/')); urls.append(('skylloura', 'el', '/skylloura/'))
+    for alt in ('Skylloura', 'SKYLLOURA', 'σκυλλούρα', 'Σκυλλούρα', 'skyloura'): write(f'{alt}/index.html', redirect_page('/skylloura/'))
     if XMAS: write('xristougenna/dora/index.html', with_print_qr(page_gifts(), '/xristougenna/dora/')); urls.append(('gifts', 'el', '/xristougenna/dora/'))   # Greek only
     for old, to in LEGACY.items(): write(f'{old}/index.html', redirect_page(to))
     write('404.html', with_print_qr(page_404(), '/'))
@@ -1881,7 +1961,7 @@ def main():
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
     for pid, lang, u in urls:
         sm.append(f'<url><loc>{BASE}{u}</loc><lastmod>{ASSET_V}</lastmod>'
-                  + ''.join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{BASE}{url(pid, l)}"/>' for l in LANGS if pid not in ('booklet', 'xmas', 'gifts')) + '</url>')
+                  + ''.join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{BASE}{url(pid, l)}"/>' for l in LANGS if pid not in ('booklet', 'xmas', 'gifts', 'skylloura')) + '</url>')
     sm.append('</urlset>')
     write('sitemap.xml', '\n'.join(sm) + '\n')
     write('llms.txt', f'''# Giannis Farazis — Insurance Advisor (Cyprus)
