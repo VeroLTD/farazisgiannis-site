@@ -20,7 +20,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, 'site')
 BASE = 'https://farazisgiannis.com'
 UPDATED = '2026-10-14'   # privacy page "last updated" (call-back requests added 14 Oct 2026)
-ASSET_V = '2026-11-30'   # cache key of site.css / site.js, and the sitemap date (ideas track pages added 14 Oct 2026)
+ASSET_V = '2026-12-25'   # cache key of site.css / site.js, and the sitemap date (ideas track pages added 14 Oct 2026)
 PHONE = '+357 99 310341'; TEL = '+35799310341'
 OFFICE = '+357 22 124867'; OFFICE_TEL = '+35722124867'
 WHATSAPP = 'https://wa.me/35799310341'
@@ -60,6 +60,7 @@ SLUGS = {
     'booklet': {'el': 'mikra-xeria', 'en': 'mikra-xeria'},   # Greek only (page_booklet)
     'xmas': {'el': 'xristougenna', 'en': 'xristougenna'},   # Greek only (page_xmas)
     'gifts': {'el': 'xristougenna/dora', 'en': 'xristougenna/dora'},   # Greek only (page_gifts)
+    'film': {'el': 'liga-vimata-piso', 'en': 'liga-vimata-piso'},   # Greek only (page_film): the Christmas film and the study-plan form
 }
 NAV = ['about', 'solutions', 'how', 'guides', 'contact']
 T = {
@@ -534,7 +535,8 @@ def doors_section():
 <button class="door-dialog__x" type="button" aria-label="Κλείσιμο">×</button>
 <div class="door-dialog__grid"><div class="door-dialog__media"><video playsinline controls preload="none" width="720" height="1280"></video></div>
 <div class="door-dialog__text"><p class="door-dialog__k" id="door-dialog-k"></p><h3 id="door-dialog-t"></h3>
-<p class="door-dialog__label">Η σκέψη της ημέρας</p><p class="door-dialog__thought" id="door-dialog-th"></p>
+<p class="door-dialog__label" id="door-dialog-l">Η σκέψη της ημέρας</p><p class="door-dialog__thought" id="door-dialog-th"></p>
+{f'<p class="door-dialog__plan" id="door-dialog-plan" hidden><a class="btn btn-primary" href="{url("film", "el", "sxedio")}">{ICON["arrow"]}Ένα σχέδιο για τις σπουδές του παιδιού</a></p>' if XMAS_FILM else ''}
 <div class="actions"><a class="btn btn-primary" href="tel:{TEL}">{ICON['phone']}Καλέστε με</a><a class="btn btn-ghost" href="{WHATSAPP}" rel="noopener">{ICON['wa']}WhatsApp</a></div>
 <p class="door-dialog__fine">Γενική πληροφόρηση· δεν αποτελεί προσωπική συμβουλή.</p></div></div>
 </dialog>
@@ -1008,7 +1010,7 @@ BOOKING_TOPICS = [('review', 'Ετήσια επανεξέταση', 'Annual revi
 BOOKING_MODES = [('office', 'Στο γραφείο', 'At the office'), ('video', 'Βιντεοκλήση', 'Video call'), ('phone', 'Τηλεφωνικά', 'By phone')]
 CALLBACK_TIMES = [('morning', 'Πρωί', 'Morning'), ('midday', 'Μεσημέρι', 'Midday'), ('afternoon', 'Απόγευμα', 'Afternoon')]
 
-def callback_form(lang, topic='life', title=None, lead=None, heading=True, button=None, done=None, tag='', consent=None, ask_topic=True):
+def callback_form(lang, topic='life', title=None, lead=None, heading=True, button=None, done=None, tag='', consent=None, ask_topic=True, extra=''):
     """«Πάρτε με τηλέφωνο» (ideas track 8, 14 Oct 2026): name, phone, when a call suits and a LIFE topic. Sent by
     assets/js/callback.js to avrastro.com's contact endpoint as a call-back request (CORS allow-list there, JSON, no
     cookies); it reaches the CRM inbox as a call task at that time of day. No e-mail asked. One per page."""
@@ -1028,7 +1030,7 @@ def callback_form(lang, topic='life', title=None, lead=None, heading=True, butto
 <label>{'Όνομα' if el else 'Name'}<input name="name" autocomplete="name" required maxlength="120"></label>
 <label>{'Τηλέφωνο' if el else 'Phone'}<input name="phone" type="tel" autocomplete="tel" inputmode="tel" required maxlength="40"></label>
 </div>
-<fieldset class="when"><legend>{'Πότε σας βολεύει;' if el else 'When suits you?'}</legend><div class="when__opts">{times}</div></fieldset>
+{extra}<fieldset class="when"><legend>{'Πότε σας βολεύει;' if el else 'When suits you?'}</legend><div class="when__opts">{times}</div></fieldset>
 {f'<label>{"Θέμα" if el else "Topic"}<select name="topic">{topics}</select></label>' if ask_topic else f'<input type="hidden" name="topic" value="{esc(topic)}">'}
 <div class="hp" aria-hidden="true"><label>Leave empty<input name="vc_hp_x" tabindex="-1" autocomplete="off"></label></div>
 <label class="check"><input type="checkbox" name="privacy" required><span>{consent}</span></label>
@@ -1744,8 +1746,8 @@ def page_xmas():
     wa = WHATSAPP + '?text=' + urllib.parse.quote('Καλησπέρα, είδα τη χριστουγεννιάτικη ταινία και θα ήθελα να μιλήσουμε.')
     return h + f"""<section class="page-head on-dark has-media"><div class="wrap"><div class="page-head__text">{crumbs_html(lang, (), 'Χριστούγεννα 2026')}
 <p class="page-head__kicker">Χριστούγεννα 2026 · η ταινία μας</p><h1>Λίγα βήματα πίσω</h1>
-<p class="page-head__lead">Μια ιστορία για την αγάπη, που περνά από γενιά σε γενιά. Η ταινία ανοίγει τα Χριστούγεννα, στις 9 το πρωί. Ως τότε, κάθε απόγευμα στις 6 ανοίγει μια πόρτα.</p>
-<div class="actions"><a class="btn btn-primary" href="#portes">{ICON['arrow']}Δείτε τις πόρτες</a><a class="btn btn-ghost" href="#dwro">Δύο δώρα για την οικογένεια</a></div></div>
+<p class="page-head__lead">Μια ιστορία για την αγάπη, που περνά από γενιά σε γενιά. Η ταινία των Χριστουγέννων, από τις 25 Δεκεμβρίου στις 9 το πρωί, και οι 24 πόρτες που οδήγησαν ως εκεί.</p>
+<div class="actions">{f'<a class="btn btn-primary" href="{url("film", lang)}">{ICON["arrow"]}Η ταινία</a>' if XMAS_FILM else ''}<a class="btn btn-{'ghost' if XMAS_FILM else 'primary'}" href="#portes">{'' if XMAS_FILM else ICON['arrow']}Δείτε τις πόρτες</a><a class="btn btn-ghost" href="#dwro">Δύο δώρα για την οικογένεια</a></div></div>
 <figure class="page-head__media xmas-still"><img src="/assets/xmas/xristougenna.jpg" alt="Ένα πέτρινο χωριό στο βουνό λίγο πριν ξημερώσει· στην πλατεΐτσα με τη νεραντζιά ανάβει ένα φως" width="1600" height="890"></figure></div></section>
 {doors_section()}
 <section class="section"><div class="wrap xmas-letter">
@@ -1767,6 +1769,70 @@ def page_xmas():
 </div></section>
 {gifts_teaser()}
 """ + cta_band(lang) + callback_script() + f'<script src="/assets/js/home.js?v={ASSET_V}" defer></script>' + foot(lang)
+
+def page_film():
+    """«Λίγα βήματα πίσω», the film's own page (owner 25 Dec 2026, 03:17: the horizontal film where the red envelope is, «μια
+    καλή περιγραφή» and a button to a page where grandparents and parents who want a savings plan for a child's studies or
+    future leave their details, «και τα τηλέφωνά μου εκεί»; the paid ad on Facebook and Instagram lands here). The film plays
+    from 25 Dec 09:00 Cyprus time (film.js; before that the cover and one line). The request is a call-back with topic
+    «children» and source …/liga-vimata-piso/#tainia[-who] (film.js adds who is asking). Life business only: no insurer,
+    no figure, no promise, no return, nothing about tax. Greek only."""
+    import re, urllib.parse
+    lang = 'el'
+    title = '«Λίγα βήματα πίσω»: η χριστουγεννιάτικη ταινία μας'
+    desc = 'Η χριστουγεννιάτικη ταινία «Λίγα βήματα πίσω»: ένας παππούς, μια γιαγιά κι ένα δώρο που δεν είναι παιχνίδι. Και ένα σχέδιο για τις σπουδές ή το ξεκίνημα ενός παιδιού: αφήστε όνομα και τηλέφωνο και σας καλώ.'
+    h = head(lang, 'film', title, desc)
+    h = re.sub(r'<link rel="alternate" hreflang="[^"]+" href="[^"]+">\n', '', h)
+    h = re.sub(r'<a class="lang" [^>]+>[^<]+</a>', '', h)
+    wa = WHATSAPP + '?text=' + urllib.parse.quote('Καλησπέρα, είδα την ταινία «Λίγα βήματα πίσω» και θα ήθελα να μιλήσουμε για ένα σχέδιο για τις σπουδές του παιδιού.')
+    who = ('<fieldset class="when"><legend>Ποιος είστε για το παιδί;</legend><div class="when__opts">'
+           + ''.join(f'<label class="when__opt"><input type="radio" name="who" value="{k}"><span>{t}</span></label>'
+                     for k, t in (('pappous-giagia', 'Παππούς ή γιαγιά'), ('goneas', 'Γονιός'), ('allos', 'Άλλος συγγενής')))
+           + '</div></fieldset>\n')
+    consent = ('Συμφωνώ να με καλέσει ο Γιάννης Φαραζής για ένα σχέδιο για τις σπουδές ή το μέλλον του παιδιού. Το όνομα και το τηλέφωνο καταχωρίζονται '
+               f'στο σύστημα του avrastro.com και στο σύστημα διαχείρισης πελατών του. Δείτε την <a href="{url("privacy", lang, "callback")}">πολιτική απορρήτου</a>.')
+    done = ('<h3>Το αίτημα στάλθηκε</h3>\n<p>Ευχαριστώ. Θα σας καλέσω στο τηλέφωνο που δώσατε, την ώρα της ημέρας που διαλέξατε, μέσα στις επόμενες εργάσιμες μέρες.</p>\n'
+            '<p>Καλά Χριστούγεννα σε εσάς και στους δικούς σας.</p>')
+    form = callback_form(lang, topic='children', heading=False, tag='#tainia', consent=consent, done=done,
+                         button=ICON['phone'] + 'Καλέστε με για το σχέδιο', ask_topic=False, extra=who)
+    return h + f"""<section class="page-head on-dark film-head"><div class="wrap"><div class="page-head__text">{crumbs_html(lang, (('Χριστούγεννα 2026', url('xmas', lang)),), 'Η ταινία')}
+<p class="page-head__kicker">Χριστούγεννα 2026, η ταινία μας</p><h1>Λίγα βήματα πίσω</h1>
+<p class="page-head__lead">Ένας παππούς, μια γιαγιά, κι ένα δώρο που δεν είναι παιχνίδι.</p></div>
+<figure class="film-box" id="film-box"><div class="film-box__frame"><video id="film-v" playsinline preload="none" poster="/assets/xmas/liga-vimata-piso.jpg" width="1920" height="1080" data-src="/assets/xmas/liga-vimata-piso.mp4" aria-label="Η ταινία «Λίγα βήματα πίσω»"></video>
+<button class="film-box__play" id="film-play" type="button" aria-label="Δείτε την ταινία"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></button>
+<p class="film-box__wait">Η ταινία ανοίγει στις 25 Δεκεμβρίου, στις 9 το πρωί.</p></div>
+<figcaption>Ενάμισι λεπτό, με ήχο.</figcaption></figure>
+<div class="actions film-head__actions"><a class="btn btn-primary" href="#sxedio">{ICON['arrow']}Ένα σχέδιο για τις σπουδές του παιδιού</a><a class="btn btn-ghost" href="tel:{TEL}">{ICON['phone']}Καλέστε με</a></div>
+</div></section>
+<section class="section"><div class="wrap xmas-letter film-letter">
+<div class="section-head"><hr class="rule"><h2>Γιατί «λίγα βήματα πίσω»</h2></div>
+<p>Κάθε Χριστούγεννα το σπίτι ξαναγεμίζει φωνές. Κι ένας παππούς κοιτάζει την κόρη του να παίζει με το παιδί της, και ο χρόνος γυρίζει πίσω.</p>
+<p>Τα παιδιά μεγαλώνουν πιο γρήγορα απ’ όσο προλαβαίνουμε. Γι’ αυτό φέτος ο παππούς και η γιαγιά δεν διάλεξαν παιχνίδι. Διάλεξαν ένα σχέδιο για τις σπουδές του εγγονού τους.</p>
+<p>Αυτό θα πει «λίγα βήματα πίσω»: τους δείχνουμε τον δρόμο και μένουμε εκεί, να τους στηρίζουμε, μέχρι να κάνουν τα βήματά τους μόνοι τους.</p>
+<p>Δεν είναι όλα στο χέρι μας. Τα όνειρα των παιδιών μας, όμως, είναι.</p>
+<p class="booklet-sign">Γιάννης Φαραζής<small>Ασφαλιστικός Σύμβουλος</small></p>
+<p class="film-note">Τα πρόσωπα στην ταινία είναι ψηφιακά δημιουργημένα· η ιστορία είναι όλων μας.</p>
+</div></section>
+<section class="section tint"><div class="wrap film-plan">
+<div class="section-head"><hr class="rule"><h2>Ένα σχέδιο για τις σπουδές ή το ξεκίνημα ενός παιδιού</h2>
+<p class="lead">Είναι αποταμίευση με σκοπό: ένα ποσό που μπαίνει στην άκρη τακτικά, για να υπάρχει όταν το παιδί φτάσει στις σπουδές ή στο πρώτο του ξεκίνημα. Το ξεκινούν γονείς, παππούδες και γιαγιάδες.</p></div>
+<ul class="film-plan__list">
+<li><b>Πόσος χρόνος υπάρχει</b><span>Η ηλικία του παιδιού δείχνει πόσα χρόνια έχουμε μέχρι τις σπουδές.</span></li>
+<li><b>Τι ποσό σας είναι άνετο</b><span>Το ορίζετε εσείς, ώστε να μη σας βαραίνει κανέναν μήνα.</span></li>
+<li><b>Τι γίνεται αν αλλάξει κάτι</b><span>Διαβάζουμε μαζί τι προβλέπει το σχέδιο αν αλλάξουν τα οικονομικά σας.</span></li></ul>
+<h3 class="film-plan__how">Πώς γίνεται</h3>
+<ol class="steps-mini"><li>Αφήνετε όνομα και τηλέφωνο, ή με καλείτε εσείς.</li><li>Μιλάμε λίγα λεπτά για το παιδί, τον χρόνο που υπάρχει και το ποσό που σας ταιριάζει.</li><li>Σας δείχνω το σχέδιο γραμμένο, με όλους τους όρους του. Η απόφαση είναι πάντα δική σας.</li></ol>
+<p class="hint">Γενική πληροφόρηση· δεν αποτελεί προσωπική συμβουλή.</p>
+</div></section>
+<section class="section" id="sxedio"><div class="wrap contact-grid film-form">
+<div><div class="section-head"><hr class="rule"><h2>Να σας καλέσω;</h2></div>
+<p>Αφήστε όνομα και τηλέφωνο και πείτε μου πότε σας βολεύει. Χωρίς χρέωση και χωρίς δέσμευση.</p>
+<p class="film-phones"><span>Κινητό <a href="tel:{TEL}">{PHONE}</a></span><span>Γραφείο <a href="tel:{OFFICE_TEL}">{OFFICE}</a></span></p>
+<div class="actions"><a class="btn btn-ghost" href="{wa}" rel="noopener">{ICON['wa']}Γράψτε μου στο WhatsApp</a></div>
+<p class="film-more"><a href="{url('xmas', lang)}">Οι 24 πόρτες και τα δύο γράμματα των Χριστουγέννων</a></p></div>
+{form}
+</div></section>
+""" + callback_script() + f'<script src="/assets/js/film.js?v={ASSET_V}" defer></script>' + foot(lang)
 
 def redirect_page(to):
     return f'<!doctype html><html lang="el"><head><meta charset="utf-8"><title>Giannis Farazis</title><link rel="canonical" href="{BASE}{to}"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url={to}"></head><body><p><a href="{to}">farazisgiannis.com{to}</a></p></body></html>\n'
@@ -1867,6 +1933,7 @@ def main():
     write('mikra-xeria/index.html', page_booklet()); urls.append(('booklet', 'el', '/mikra-xeria/'))   # Greek only
     if XMAS: write('xristougenna/index.html', with_print_qr(page_xmas(), '/xristougenna/')); urls.append(('xmas', 'el', '/xristougenna/'))   # Greek only
     if XMAS: write('xristougenna/dora/index.html', with_print_qr(page_gifts(), '/xristougenna/dora/')); urls.append(('gifts', 'el', '/xristougenna/dora/'))   # Greek only
+    if XMAS and XMAS_FILM: write('liga-vimata-piso/index.html', with_print_qr(page_film(), '/liga-vimata-piso/')); urls.append(('film', 'el', '/liga-vimata-piso/'))   # Greek only
     for old, to in LEGACY.items(): write(f'{old}/index.html', redirect_page(to))
     write('404.html', with_print_qr(page_404(), '/'))
     if not PREFIX: write('CNAME', 'farazisgiannis.com\n')
@@ -1881,7 +1948,7 @@ def main():
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
     for pid, lang, u in urls:
         sm.append(f'<url><loc>{BASE}{u}</loc><lastmod>{ASSET_V}</lastmod>'
-                  + ''.join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{BASE}{url(pid, l)}"/>' for l in LANGS if pid not in ('booklet', 'xmas', 'gifts')) + '</url>')
+                  + ''.join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{BASE}{url(pid, l)}"/>' for l in LANGS if pid not in ('booklet', 'xmas', 'gifts', 'film')) + '</url>')
     sm.append('</urlset>')
     write('sitemap.xml', '\n'.join(sm) + '\n')
     write('llms.txt', f'''# Giannis Farazis — Insurance Advisor (Cyprus)

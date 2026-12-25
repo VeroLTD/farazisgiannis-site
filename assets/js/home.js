@@ -137,7 +137,11 @@
     if (!dlg || !dlg.showModal) { location.href = src; return; }
     $('#door-dialog-k').textContent = film ? '25 Δεκεμβρίου · Η ταινία' : 'Πόρτα ' + d + ' · ' + left(d);
     $('#door-dialog-t').textContent = film ? '«Λίγα βήματα πίσω»' : '«' + r.p + '»';
-    $('#door-dialog-th').textContent = film ? 'Κάποιος πρέπει να στέκεται λίγα βήματα πίσω. Καλά Χριστούγεννα.' : r.t;
+    $('#door-dialog-th').textContent = film ? 'Ένας παππούς κοιτάζει την κόρη του να παίζει με το παιδί της, και ο χρόνος γυρίζει πίσω. Φέτος, εκείνος και η γιαγιά δεν διάλεξαν παιχνίδι: διάλεξαν ένα σχέδιο για τις σπουδές του εγγονού τους. Καλά Χριστούγεννα.' : r.t;
+    dlg.classList.toggle('is-film', film); dv.width = film ? 1920 : 720; dv.height = film ? 1080 : 1280;
+    var lab = $('#door-dialog-l'), plan = $('#door-dialog-plan');
+    if (lab) lab.textContent = film ? 'Η ιστορία' : 'Η σκέψη της ημέρας';
+    if (plan) plan.hidden = !film;
     dv.poster = film ? base + 'liga-vimata-piso.jpg' : base + 'porta-' + two(d) + '.jpg';
     dv.src = src; dv.muted = false;
     var tile = from && $('.door__in img', from);
@@ -214,7 +218,7 @@
 
   var status = $('#doors-status'), line = $('#today-line');
   if (latest) {
-    var txt = isOpen(25) ? 'Καλά Χριστούγεννα! Και οι 24 πόρτες είναι ανοιχτές.' : 'Σήμερα: πόρτα ' + latest + ' · ' + left(latest) + '. Πατήστε μια ανοιχτή πόρτα.';
+    var txt = isOpen(25) ? (data.film ? 'Καλά Χριστούγεννα! Η ταινία «Λίγα βήματα πίσω» είναι εδώ: ανοίξτε τον κόκκινο φάκελο. Και οι 24 πόρτες είναι ανοιχτές.' : 'Καλά Χριστούγεννα! Και οι 24 πόρτες είναι ανοιχτές.') : 'Σήμερα: πόρτα ' + latest + ' · ' + left(latest) + '. Πατήστε μια ανοιχτή πόρτα.';
     if (status) status.textContent = txt;
     if (line) line.textContent = 'Πόρτα ' + latest + ' · «' + byDay[latest].p + '»';
   } else if (status) {
@@ -228,6 +232,14 @@
   if (today && latest) {
     var tv = $('.today__video', today), snd = $('.today__sound', today), img = $('.today__poster', today);
     var stem = base + 'porta-' + two(latest);
+    var filmOn = isOpen(25) && data.film;
+    if (filmOn) {
+      img.src = base + 'liga-vimata-piso-v.jpg'; img.alt = 'Η χριστουγεννιάτικη ταινία «Λίγα βήματα πίσω»';
+      var tk = $('.today__k', today); if (tk) tk.textContent = 'Η ταινία μας';
+      if (line) line.textContent = '«Λίγα βήματα πίσω»';
+      today.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('a')) return; openDoor(25); });
+      return;
+    }
     img.src = stem + '.jpg'; img.alt = 'Το βίντεο της ημέρας: «' + byDay[latest].p + '»';
     tv.poster = stem + '.jpg';
     var started = false;
