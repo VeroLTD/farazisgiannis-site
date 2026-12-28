@@ -1679,29 +1679,53 @@ def page_skylloura():
     kids = ''.join(f'<label class="when__opt"><input type="radio" name="children" value="{v}"><span>{v}</span></label>' for v in ('1', '2', '3', '4+'))
     interests = ''.join(f'<label class="when__opt"><input type="checkbox" name="interest" value="{esc(v)}"><span>{esc(v)}</span></label>' for v in SKYLLOURA_INTERESTS)
     times = ''.join(f'<label class="when__opt"><input type="radio" name="when" value="{v}"><span>{v}</span></label>' for v in ('Πρωί', 'Απόγευμα', 'Βράδυ'))
-    return h + f"""<section class="page-head on-dark has-media sky-head"><div class="wrap"><div class="page-head__text">
-<p class="page-head__kicker">Για τις οικογένειες της Σκυλλούρας</p><h1>Με αγάπη για τη Σκυλλούρα</h1>
-<p class="page-head__lead">Καλή χρονιά 2027. Και του χρόνου στο χωριό.</p></div>
-<figure class="page-head__media sky-photo"><picture><source type="image/webp" srcset="/assets/skylloura/ekklisia-prin-1974-640.webp 640w, /assets/skylloura/ekklisia-prin-1974-1100.webp 1100w" sizes="(max-width: 860px) 100vw, 520px">
-<img src="/assets/skylloura/ekklisia-prin-1974-1100.jpg" srcset="/assets/skylloura/ekklisia-prin-1974-640.jpg 640w, /assets/skylloura/ekklisia-prin-1974-1100.jpg 1100w" sizes="(max-width: 860px) 100vw, 520px" alt="Η εκκλησία της Σκυλλούρας με το καμπαναριό της, σε φωτογραφία πριν το 1974" width="1100" height="821" fetchpriority="high"></picture>
-<figcaption>Η εκκλησία της Σκυλλούρας, πριν το 1974</figcaption></figure></div></section>
-<section class="section"><div class="wrap booklet-parents sky-note">
-<div class="section-head"><hr class="rule"><h2>Λίγα λόγια από τον Γιάννη</h2></div>
-<p>Χάρηκα πολύ που ήμουν μαζί σας στη Χριστουγεννιάτικη Γιορτή της Σκυλλούρας. Ευχαριστώ θερμά το Κοινοτικό Συμβούλιο και το σωματείο Εθνική Σκυλλούρας για τη φιλοξενία.</p>
-<p>Ο κουμπαράς που πήρε το παιδί σας κρύβει μια απλή ιδέα: κάθε μεγάλο όνειρο ξεκινά με το πρώτο ευρώ. Εδώ θα βρείτε τρεις απλές σκέψεις για το μέλλον των παιδιών μας. Κι αν θέλετε, είμαι εδώ για μια κουβέντα, χωρίς καμία υποχρέωση.</p>
-<p class="booklet-sign">Γιάννης Φαραζής</p>
-</div></section>
-<section class="section sky-dream"><div class="wrap sky-dream__in">
-<figure class="sky-dream__pic"><picture><source type="image/webp" srcset="/assets/skylloura/koumparas-oneiron-480.webp 480w, /assets/skylloura/koumparas-oneiron-900.webp 900w" sizes="(max-width: 860px) 78vw, 380px">
-<img src="/assets/skylloura/koumparas-oneiron-900.jpg" srcset="/assets/skylloura/koumparas-oneiron-480.jpg 480w, /assets/skylloura/koumparas-oneiron-900.jpg 900w" sizes="(max-width: 860px) 78vw, 380px" alt="Ο κουμπαράς των ονείρων: νυχτερινός ουρανός με αστέρια, χρυσά νομίσματα, ένας χιονάνθρωπος και χώρος για το όνομα του παιδιού" width="900" height="1271" loading="lazy"></picture></figure>
+    dreams = ''.join(f'<button type="button" class="sky-chip" data-dream="{esc(k)}" aria-pressed="false">{esc(v)}</button>'
+                     for k, v in (('για ένα ποδήλατο', 'Ένα ποδήλατο'), ('για τις σπουδές σου', 'Οι σπουδές μου'), ('για ένα ταξίδι', 'Ένα ταξίδι'), ('για το δικό σου όνειρο', 'Κάτι δικό μου')))
+    weekly = ''.join(f'<button type="button" class="sky-chip sky-chip--coin" data-week="{n}" aria-pressed="{"true" if n == 1 else "false"}">{n} €</button>' for n in (1, 2, 5))
+    return h + f"""<section class="sky-hero"><div class="sky-hero__stars" aria-hidden="true"></div>
+<div class="wrap sky-hero__in">
+<p class="sky-hero__kicker">Για τις οικογένειες της Σκυλλούρας</p>
+<h1>Με αγάπη για τη Σκυλλούρα</h1>
+<p class="sky-hero__lead">Καλή χρονιά 2027. Ο κουμπαράς των ονείρων έφτασε στα χέρια του παιδιού σας, με το πρώτο ευρώ ήδη μέσα.</p>
+<p class="sky-hero__go"><a class="sky-btn sky-btn--gold" href="#oneira">Για τα παιδιά</a><a class="sky-btn" href="#goneis">Για τους γονείς</a></p>
+</div>
+<img class="sky-hero__scene" src="/assets/skylloura/skini.svg?v={ASSET_V}" alt="" width="1200" height="700" aria-hidden="true">
+<div class="sky-hero__hills" aria-hidden="true"></div></section>
+<section class="section sky-dream" id="oneira"><div class="wrap sky-dream__in">
+<figure class="sky-dream__pic" data-sky-can><picture><source type="image/webp" srcset="/assets/skylloura/koumparas-oneiron-480.webp 480w, /assets/skylloura/koumparas-oneiron-900.webp 900w" sizes="(max-width: 860px) 62vw, 340px">
+<img src="/assets/skylloura/koumparas-oneiron-900.jpg" srcset="/assets/skylloura/koumparas-oneiron-480.jpg 480w, /assets/skylloura/koumparas-oneiron-900.jpg 900w" sizes="(max-width: 860px) 62vw, 340px" alt="Ο κουμπαράς των ονείρων: νυχτερινός ουρανός με αστέρια, χρυσά νομίσματα, ένας χιονάνθρωπος και χώρος για το όνομα του παιδιού" width="900" height="1271" loading="lazy"></picture></figure>
 <div class="sky-dream__text">
 <p class="sky-dream__kicker">Για τα παιδιά</p>
 <h2>Ο κουμπαράς των ονείρων</h2>
 <p>Γράψε το όνομά σου στον κουμπαρά, διάλεξε ένα όνειρο και ρίξε μέσα ένα νόμισμα κάθε φορά που μπορείς. Το πρώτο ευρώ είναι ήδη μέσα.</p>
-<p class="sky-dream__q">Για τι θα μαζέψεις;</p>
-<ul class="sky-dream__list"><li>Ένα ποδήλατο</li><li>Τις σπουδές σου</li><li>Ένα ταξίδι</li><li>Ή κάτι ολότελα δικό σου</li></ul>
+<div class="sky-play" data-sky-play>
+<p class="sky-dream__q" id="sky-q1">Για τι θα μαζέψεις;</p>
+<div class="sky-chips" role="group" aria-labelledby="sky-q1">{dreams}</div>
+<p class="sky-dream__q" id="sky-q2">Πόσα θα ρίχνεις κάθε εβδομάδα;</p>
+<div class="sky-chips" role="group" aria-labelledby="sky-q2">{weekly}</div>
+<div class="sky-result" data-sky-result hidden>
+<p class="sky-result__line" data-sky-line aria-live="polite"></p>
+<ul class="sky-result__years">
+<li><span>Σε 1 χρόνο</span><i><b data-sky-bar="1"></b></i><strong data-sky-sum="1"></strong></li>
+<li><span>Σε 3 χρόνια</span><i><b data-sky-bar="3"></b></i><strong data-sky-sum="3"></strong></li>
+<li><span>Σε 5 χρόνια</span><i><b data-sky-bar="5"></b></i><strong data-sky-sum="5"></strong></li>
+</ul>
+<p class="sky-result__note">Μαζί με το πρώτο ευρώ που είναι ήδη μέσα. Μετράμε μόνο όσα θα ρίξεις εσύ.</p>
+</div>
+</div>
 <p class="sky-dream__motto">Κάθε μεγάλο όνειρο ξεκινά με το πρώτο ευρώ.</p>
 </div></div></section>
+<section class="section" id="goneis"><div class="wrap sky-letter">
+<div class="booklet-parents sky-note">
+<div class="section-head"><hr class="rule"><h2>Λίγα λόγια από τον Γιάννη</h2></div>
+<p>Χάρηκα πολύ που ήμουν μαζί σας στη Χριστουγεννιάτικη Γιορτή της Σκυλλούρας. Ευχαριστώ θερμά το Κοινοτικό Συμβούλιο και το σωματείο Εθνική Σκυλλούρας για τη φιλοξενία.</p>
+<p>Ο κουμπαράς που πήρε το παιδί σας κρύβει μια απλή ιδέα: κάθε μεγάλο όνειρο ξεκινά με το πρώτο ευρώ. Εδώ θα βρείτε τρεις απλές σκέψεις για το μέλλον των παιδιών μας. Κι αν θέλετε, είμαι εδώ για μια κουβέντα, χωρίς καμία υποχρέωση.</p>
+<p class="booklet-sign">Γιάννης Φαραζής</p>
+</div>
+<figure class="sky-church"><picture><source type="image/webp" srcset="/assets/skylloura/ekklisia-prin-1974-640.webp 640w, /assets/skylloura/ekklisia-prin-1974-1100.webp 1100w" sizes="(max-width: 860px) 100vw, 460px">
+<img src="/assets/skylloura/ekklisia-prin-1974-1100.jpg" srcset="/assets/skylloura/ekklisia-prin-1974-640.jpg 640w, /assets/skylloura/ekklisia-prin-1974-1100.jpg 1100w" sizes="(max-width: 860px) 100vw, 460px" alt="Η εκκλησία της Σκυλλούρας με το καμπαναριό της, σε φωτογραφία πριν το 1974" width="1100" height="821" loading="lazy"></picture>
+<figcaption>Η εκκλησία της Σκυλλούρας, πριν το 1974. Και του χρόνου στο χωριό.</figcaption></figure>
+</div></section>
 <section class="section tint"><div class="wrap">
 <div class="section-head"><hr class="rule"><h2>Τρεις απλές ιδέες για το μέλλον των παιδιών</h2></div>
 <ol class="booklet-steps sky-ideas">

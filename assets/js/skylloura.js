@@ -85,3 +85,42 @@
       .then(function () { submit.disabled = false; submit.innerHTML = label; });
   });
 })();
+
+// «Ο κουμπαράς των ονείρων»: the child picks a dream and a weekly coin, and sees what the money box will hold.
+// Plain sums of what the child puts in (the first euro is already inside); nothing is stored or sent anywhere.
+(function () {
+  var box = document.querySelector('[data-sky-play]');
+  if (!box) return;
+  var result = box.querySelector('[data-sky-result]'), line = box.querySelector('[data-sky-line]');
+  var can = document.querySelector('[data-sky-can]');
+  var dream = '', week = 1;
+  var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function sum(years) { return 1 + week * 52 * years; }
+  function euro(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ' €'; }
+  function drop() {
+    if (!can || calm) return;
+    var c = document.createElement('span'); c.className = 'sky-coin'; c.setAttribute('aria-hidden', 'true');
+    can.appendChild(c); setTimeout(function () { if (c.parentNode) c.parentNode.removeChild(c); }, 1000);
+  }
+  function show() {
+    var top = sum(5);
+    [1, 3, 5].forEach(function (y) {
+      box.querySelector('[data-sky-sum="' + y + '"]').textContent = euro(sum(y));
+      box.querySelector('[data-sky-bar="' + y + '"]').style.width = Math.max(4, Math.round(sum(y) / top * 100)) + '%';
+    });
+    line.textContent = '';
+    line.appendChild(document.createTextNode('Με ' + week + ' € την εβδομάδα' + (dream ? ' ' + dream : '') + ', σε έναν χρόνο ο κουμπαράς σου θα έχει '));
+    var b = document.createElement('b'); b.textContent = euro(sum(1)); line.appendChild(b); line.appendChild(document.createTextNode('.'));
+    result.hidden = false;
+  }
+  box.addEventListener('click', function (e) {
+    var t = e.target.closest ? e.target.closest('.sky-chip') : null;
+    if (!t) return;
+    var group = t.parentNode.querySelectorAll('.sky-chip');
+    for (var i = 0; i < group.length; i++) group[i].setAttribute('aria-pressed', group[i] === t ? 'true' : 'false');
+    if (t.hasAttribute('data-dream')) dream = t.getAttribute('data-dream');
+    if (t.hasAttribute('data-week')) week = parseInt(t.getAttribute('data-week'), 10) || 1;
+    drop(); show();
+  });
+  show();
+})();
