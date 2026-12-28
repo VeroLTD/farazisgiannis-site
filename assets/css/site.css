@@ -760,3 +760,23 @@ p { margin: 0 0 1em; max-width: 68ch; }
 @media (max-width: 860px) { .tabs__panel .about-teaser { grid-template-columns: 1fr; } .tabs__panel .portrait--sm { width: min(70%, 260px); order: -1; } }
 @media (max-width: 900px) { .story-films__grid { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 86%; overflow-x: auto; scroll-snap-type: x mandatory; max-width: none; gap: .9rem; padding-bottom: 1rem; scrollbar-width: none; } .story-films__grid::-webkit-scrollbar { display: none; } .story-films__grid > li { scroll-snap-align: start; } }
 @media print { .rail > ul { display: block; overflow: visible; } .rail__nav, .rail__bar, .tabs__list { display: none; } .tabs .tabs__panel[hidden] { display: block !important; } }
+
+/* 17 Dec 2026 — /skylloura/: for the families of Skylloura (the QR on the children's money boxes, 3 Jan 2027) */
+.sky-note p:not(.booklet-sign) { max-width: 44rem; }
+.sky-check { max-width: 46rem; }
+.sky-lead { font-size: 1.08rem; margin: 0 0 1.4rem; }
+.when__opts.sky-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.when__opts.sky-wrap { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+.sky-check .form .hint { display: inline; }
+.sky-me { text-align: center; }
+.sky-me .booklet-sign { font-family: var(--display); font-size: 1.6rem; color: var(--midnight); margin: 0; }
+.sky-me .booklet-sign small { display: block; font-family: var(--text); font-size: .98rem; color: var(--muted); margin-top: .2rem; }
+.sky-me .booklet-sign a { color: inherit; }
+.sky-motto { font-family: var(--display); font-style: italic; color: var(--brass-deep); font-size: 1.2rem; margin: .4rem 0 1.2rem; }
+.sky-me .actions { justify-content: center; }
+.sky-words { color: var(--muted); font-size: .86rem; margin-top: 1.4rem; }
+.sky-check [data-sky-done][hidden] { display: none; }
+.sky-photo img { object-position: 50% 62%; }
+.sky-photo figcaption { text-align: center; font-family: var(--display); font-style: italic; color: #e7d3a8; font-size: .98rem; margin-top: .9rem; opacity: .9; }
+.sky-photo::before { bottom: 2.4rem; }
+.page-head__media.sky-photo img { aspect-ratio: 4 / 3; max-height: none; object-position: 50% 50%; }
