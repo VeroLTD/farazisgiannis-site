@@ -1691,6 +1691,17 @@ def page_skylloura():
 <p>Ο κουμπαράς που πήρε το παιδί σας κρύβει μια απλή ιδέα: κάθε μεγάλο όνειρο ξεκινά με το πρώτο ευρώ. Εδώ θα βρείτε τρεις απλές σκέψεις για το μέλλον των παιδιών μας. Κι αν θέλετε, είμαι εδώ για μια κουβέντα, χωρίς καμία υποχρέωση.</p>
 <p class="booklet-sign">Γιάννης Φαραζής</p>
 </div></section>
+<section class="section sky-dream"><div class="wrap sky-dream__in">
+<figure class="sky-dream__pic"><picture><source type="image/webp" srcset="/assets/skylloura/koumparas-oneiron-480.webp 480w, /assets/skylloura/koumparas-oneiron-900.webp 900w" sizes="(max-width: 860px) 78vw, 380px">
+<img src="/assets/skylloura/koumparas-oneiron-900.jpg" srcset="/assets/skylloura/koumparas-oneiron-480.jpg 480w, /assets/skylloura/koumparas-oneiron-900.jpg 900w" sizes="(max-width: 860px) 78vw, 380px" alt="Ο κουμπαράς των ονείρων: νυχτερινός ουρανός με αστέρια, χρυσά νομίσματα, ένας χιονάνθρωπος και χώρος για το όνομα του παιδιού" width="900" height="1271" loading="lazy"></picture></figure>
+<div class="sky-dream__text">
+<p class="sky-dream__kicker">Για τα παιδιά</p>
+<h2>Ο κουμπαράς των ονείρων</h2>
+<p>Γράψε το όνομά σου στον κουμπαρά, διάλεξε ένα όνειρο και ρίξε μέσα ένα νόμισμα κάθε φορά που μπορείς. Το πρώτο ευρώ είναι ήδη μέσα.</p>
+<p class="sky-dream__q">Για τι θα μαζέψεις;</p>
+<ul class="sky-dream__list"><li>Ένα ποδήλατο</li><li>Τις σπουδές σου</li><li>Ένα ταξίδι</li><li>Ή κάτι ολότελα δικό σου</li></ul>
+<p class="sky-dream__motto">Κάθε μεγάλο όνειρο ξεκινά με το πρώτο ευρώ.</p>
+</div></div></section>
 <section class="section tint"><div class="wrap">
 <div class="section-head"><hr class="rule"><h2>Τρεις απλές ιδέες για το μέλλον των παιδιών</h2></div>
 <ol class="booklet-steps sky-ideas">
