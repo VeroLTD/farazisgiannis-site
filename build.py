@@ -1682,6 +1682,9 @@ def page_skylloura():
     dreams = ''.join(f'<button type="button" class="sky-chip" data-dream="{esc(k)}" aria-pressed="false">{esc(v)}</button>'
                      for k, v in (('για ένα ποδήλατο', 'Ένα ποδήλατο'), ('για τις σπουδές σου', 'Οι σπουδές μου'), ('για ένα ταξίδι', 'Ένα ταξίδι'), ('για το δικό σου όνειρο', 'Κάτι δικό μου')))
     weekly = ''.join(f'<button type="button" class="sky-chip sky-chip--coin" data-week="{n}" aria-pressed="{"true" if n == 1 else "false"}">{n} €</button>' for n in (1, 2, 5))
+    ages = ''.join(f'<button type="button" class="sky-chip" data-age="{n}" aria-pressed="{"true" if n == 3 else "false"}">{esc(t)}</button>' for n, t in ((0, 'Μωρό'), (3, '3 χρονών'), (6, '6 χρονών'), (10, '10 χρονών')))
+    monthly = ''.join(f'<button type="button" class="sky-chip sky-chip--coin" data-month="{n}" aria-pressed="{"true" if n == 50 else "false"}">{n} €</button>' for n in (50, 100, 200))
+    rates = ''.join(f'<button type="button" class="sky-chip" data-rate="{n}" aria-pressed="{"true" if n == 4 else "false"}">{esc(t)}</button>' for n, t in ((0, 'Χωρίς απόδοση'), (2, '2%'), (4, '4%'), (6, '6%')))
     return h + f"""<section class="sky-hero"><div class="sky-hero__stars" aria-hidden="true"></div>
 <div class="wrap sky-hero__in">
 <p class="sky-hero__kicker">Για τις οικογένειες της Σκυλλούρας</p>
@@ -1702,7 +1705,7 @@ def page_skylloura():
 <p class="sky-dream__q" id="sky-q1">Για τι θα μαζέψεις;</p>
 <div class="sky-chips" role="group" aria-labelledby="sky-q1">{dreams}</div>
 <p class="sky-dream__q" id="sky-q2">Πόσα θα ρίχνεις κάθε εβδομάδα;</p>
-<div class="sky-chips" role="group" aria-labelledby="sky-q2">{weekly}</div>
+<div class="sky-chips" role="group" aria-labelledby="sky-q2">{weekly}<label class="sky-own"><span>Άλλο ποσό</span><input type="number" inputmode="numeric" min="1" max="500" step="1" data-sky-own placeholder="π.χ. 3" aria-label="Άλλο ποσό την εβδομάδα, σε ευρώ"><em>€</em></label></div>
 <div class="sky-result" data-sky-result hidden>
 <p class="sky-result__line" data-sky-line aria-live="polite"></p>
 <ul class="sky-result__years">
@@ -1733,6 +1736,28 @@ def page_skylloura():
 <li><b>Ξεχωριστό «ταμείο» για τις σπουδές</b><span>Τα χρήματα για το μέλλον του παιδιού καλό είναι να μη μπερδεύονται με τα έξοδα του σπιτιού, για να μην «εξαφανίζονται» στην πρώτη ανάγκη.</span></li>
 <li><b>Προστατέψτε πρώτα αυτό που τα στηρίζει όλα</b><span>Τα σχέδια για τα παιδιά στηρίζονται στην υγεία και στο εισόδημα των γονιών. Μια σωστή κάλυψη κρατά τα σχέδια όρθια, ό,τι κι αν συμβεί.</span></li>
 </ol>
+</div></section>
+<section class="section sky-time" id="chronos"><div class="wrap">
+<div class="section-head"><hr class="rule"><h2>Τι κάνει ο χρόνος</h2></div>
+<p class="sky-lead">Ο κουμπαράς μαθαίνει στο παιδί τη συνήθεια. Για τα μεγάλα σχέδια, όπως οι σπουδές, μετρά και κάτι ακόμη: πόσο νωρίς ξεκινάτε. Δοκιμάστε με τα δικά σας νούμερα.</p>
+<div class="sky-calc" data-sky-calc>
+<p class="sky-calc__q" id="sky-c1">Πόσο χρονών είναι το παιδί;</p>
+<div class="sky-chips" role="group" aria-labelledby="sky-c1">{ages}</div>
+<p class="sky-calc__q" id="sky-c2">Πόσα θα βάζετε στην άκρη κάθε μήνα;</p>
+<div class="sky-chips" role="group" aria-labelledby="sky-c2">{monthly}<label class="sky-own"><span>Άλλο ποσό</span><input type="number" inputmode="numeric" min="5" max="5000" step="5" data-calc-own placeholder="π.χ. 80" aria-label="Άλλο ποσό τον μήνα, σε ευρώ"><em>€</em></label></div>
+<p class="sky-calc__q" id="sky-c3">Με ποια υποθετική ετήσια απόδοση;</p>
+<div class="sky-chips" role="group" aria-labelledby="sky-c3">{rates}</div>
+<div class="sky-calc__out" data-calc-out hidden aria-live="polite">
+<p class="sky-calc__when" data-calc-when></p>
+<ul class="sky-calc__rows">
+<li><span>Όσα θα έχετε βάλει</span><i><b data-calc-bar="paid"></b></i><strong data-calc-paid></strong></li>
+<li class="is-grown"><span data-calc-label></span><i><b data-calc-bar="grown"></b></i><strong data-calc-grown></strong></li>
+</ul>
+<p class="sky-calc__more" data-calc-more></p>
+</div>
+<p class="sky-calc__note">Υποθετικό παράδειγμα, για να φανεί τι κάνει ο χρόνος. Δεν είναι πρόβλεψη ούτε εγγύηση απόδοσης και δεν αφορά συγκεκριμένο προϊόν. Οι αποδόσεις αλλάζουν και μπορεί να είναι χαμηλότερες, ή και αρνητικές. Δεν υπολογίζονται έξοδα και φόροι.</p>
+<p class="sky-calc__go"><a class="sky-btn sky-btn--gold" href="#elegxos">Να το δούμε μαζί για τη δική σας οικογένεια</a></p>
+</div>
 </div></section>
 <section class="section" id="elegxos"><div class="wrap sky-check">
 <div class="section-head"><hr class="rule"><h2>Δωρεάν οικογενειακός έλεγχος κάλυψης</h2></div>

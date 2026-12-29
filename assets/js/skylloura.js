@@ -119,8 +119,63 @@
     var group = t.parentNode.querySelectorAll('.sky-chip');
     for (var i = 0; i < group.length; i++) group[i].setAttribute('aria-pressed', group[i] === t ? 'true' : 'false');
     if (t.hasAttribute('data-dream')) dream = t.getAttribute('data-dream');
-    if (t.hasAttribute('data-week')) week = parseInt(t.getAttribute('data-week'), 10) || 1;
+    if (t.hasAttribute('data-week')) { week = parseInt(t.getAttribute('data-week'), 10) || 1; if (own) { own.value = ''; own.parentNode.classList.remove('is-on'); } }
     drop(); show();
+  });
+  var own = box.querySelector('[data-sky-own]');
+  if (own) own.addEventListener('input', function () {
+    var v = Math.floor(Number(own.value));
+    if (!(v >= 1)) return;
+    week = Math.min(v, 500);
+    var coins = box.querySelectorAll('[data-week]');
+    for (var i = 0; i < coins.length; i++) coins[i].setAttribute('aria-pressed', 'false');
+    own.parentNode.classList.add('is-on'); show();
+  });
+  show();
+})();
+
+// «Τι κάνει ο χρόνος» (for the parents): a monthly amount until the child turns 18, shown as what was paid in and what
+// it would be at a hypothetical yearly return the parent picks. An illustration, not a forecast or a product; the page
+// says so under the result. Paid at the end of each month, compounded monthly. Nothing is stored or sent anywhere.
+(function () {
+  var box = document.querySelector('[data-sky-calc]');
+  if (!box) return;
+  var out = box.querySelector('[data-calc-out]'), own = box.querySelector('[data-calc-own]');
+  var age = 3, month = 50, rate = 4;
+  function euro(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ' €'; }
+  function q(sel) { return box.querySelector(sel); }
+  function show() {
+    var years = 18 - age, n = years * 12, paid = month * n, i = rate / 100 / 12;
+    var grown = i ? month * (Math.pow(1 + i, n) - 1) / i : paid;
+    q('[data-calc-when]').textContent = 'Σε ' + years + ' χρόνια, όταν το παιδί γίνει 18:';
+    q('[data-calc-paid]').textContent = euro(paid);
+    q('[data-calc-grown]').textContent = euro(grown);
+    q('[data-calc-label]').textContent = rate ? 'Με υποθετική απόδοση ' + rate + '% τον χρόνο' : 'Χωρίς καμία απόδοση';
+    q('[data-calc-bar="paid"]').style.width = Math.round(paid / grown * 100) + '%';
+    q('[data-calc-bar="grown"]').style.width = '100%';
+    q('[data-calc-more]').textContent = rate ? 'Η διαφορά, ' + euro(grown - paid) + ', είναι ό,τι θα είχε προσθέσει ο χρόνος σε αυτό το παράδειγμα. Όσο πιο νωρίς ξεκινά κανείς, τόσο μεγαλύτερη γίνεται.' : '';
+    out.hidden = false;
+  }
+  function press(t) {
+    var group = t.parentNode.querySelectorAll('.sky-chip');
+    for (var k = 0; k < group.length; k++) group[k].setAttribute('aria-pressed', group[k] === t ? 'true' : 'false');
+  }
+  box.addEventListener('click', function (e) {
+    var t = e.target.closest ? e.target.closest('.sky-chip') : null;
+    if (!t) return;
+    press(t);
+    if (t.hasAttribute('data-age')) age = parseInt(t.getAttribute('data-age'), 10) || 0;
+    if (t.hasAttribute('data-rate')) rate = parseInt(t.getAttribute('data-rate'), 10) || 0;
+    if (t.hasAttribute('data-month')) { month = parseInt(t.getAttribute('data-month'), 10) || 50; if (own) { own.value = ''; own.parentNode.classList.remove('is-on'); } }
+    show();
+  });
+  if (own) own.addEventListener('input', function () {
+    var v = Math.floor(Number(own.value));
+    if (!(v >= 1)) return;
+    month = Math.min(v, 5000);
+    var chips = box.querySelectorAll('[data-month]');
+    for (var k = 0; k < chips.length; k++) chips[k].setAttribute('aria-pressed', 'false');
+    own.parentNode.classList.add('is-on'); show();
   });
   show();
 })();
