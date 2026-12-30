@@ -309,3 +309,29 @@ var skyCount = (function () {
   });
   show();
 })();
+
+// Parts rise gently into view as the visitor reaches them, and «Στείλτε τη σελίδα» opens the phone's own share sheet
+// (or copies the address). Nothing is sent by the page itself.
+(function () {
+  var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var parts = document.querySelectorAll('.sky-dream__pic, .sky-dream__text, .sky-goal__box, #gramma .sky-note, .sky-panel .booklet-steps li, .sky-calc, .sky-gift, .sky-gifts__church, .sky-check');
+  if (!calm && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    for (var i = 0; i < parts.length; i++) { parts[i].classList.add('sky-rise'); io.observe(parts[i]); }
+    // a part inside a tab that was hidden has no size; when its tab opens, let it in
+    document.addEventListener('click', function () { setTimeout(function () {
+      for (var k = 0; k < parts.length; k++) if (parts[k].offsetParent && parts[k].getBoundingClientRect().top < window.innerHeight) parts[k].classList.add('is-in');
+    }, 80); });
+  }
+  var share = document.querySelector('[data-sky-share]');
+  if (share) {
+    var url = location.origin + location.pathname, can = !!navigator.share || !!(navigator.clipboard && navigator.clipboard.writeText);
+    if (can) share.hidden = false;
+    share.addEventListener('click', function () {
+      if (navigator.share) { navigator.share({ title: document.title, text: 'Με αγάπη για τη Σκυλλούρα', url: url }).catch(function () {}); return; }
+      navigator.clipboard.writeText(url).then(function () { var t = share.textContent; share.textContent = 'Η διεύθυνση αντιγράφηκε'; setTimeout(function () { share.textContent = t; }, 2200); }, function () {});
+    });
+  }
+})();

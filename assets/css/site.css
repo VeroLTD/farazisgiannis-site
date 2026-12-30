@@ -934,6 +934,34 @@ button.sky-btn { font: inherit; font-weight: 600; cursor: pointer; }
 .sky-chart__col span { position: absolute; left: 50%; bottom: -1.35rem; transform: translateX(-50%); font-size: .72rem; color: #cfd9ea; font-variant-numeric: tabular-nums; }
 .sky-panel .booklet-steps li { border-top: 3px solid var(--brass); }
 .sky-panel .booklet-steps li::before { width: 54px; height: 54px; font-size: 1.6rem; color: #f7dc8b; background: linear-gradient(180deg, #0a1630, #1f3f73); }
+/* Σκυλλούρα: the premium pass (owner 30 Dec 23:37): icons in the tabs, a shooting star, parts that rise into view, richer cards */
+.sky-hero h1 { background: linear-gradient(100deg, #fff 0%, #fff 42%, #f7dc8b 50%, #fff 58%, #fff 100%) 0 0 / 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; animation: sky-sheen 7s ease-in-out infinite; }
+@keyframes sky-sheen { 0%, 55% { background-position: 100% 0; } 85%, 100% { background-position: 0 0; } }
+.sky-hero__chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+.sky-hero__chips li { padding: .42rem .85rem; border-radius: 999px; font-size: .86rem; font-weight: 600; color: #f7dc8b; background: rgba(247, 220, 139, .1); border: 1px solid rgba(247, 220, 139, .38); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.sky-hero__shoot { position: absolute; top: 14%; left: 58%; width: 130px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, rgba(255, 255, 255, 0), #fff 70%, #f7dc8b); transform: rotate(-24deg) translateX(-260px); opacity: 0; animation: sky-shoot 9s ease-in 2s infinite; pointer-events: none; }
+@keyframes sky-shoot { 0% { transform: rotate(-24deg) translateX(-260px); opacity: 0; } 3% { opacity: 1; } 11% { transform: rotate(-24deg) translateX(240px); opacity: 0; } 100% { transform: rotate(-24deg) translateX(240px); opacity: 0; } }
+.sky-tabs { background: rgba(10, 22, 48, .86); -webkit-backdrop-filter: blur(14px) saturate(1.3); backdrop-filter: blur(14px) saturate(1.3); }
+.sky-tab { display: inline-flex; align-items: center; justify-content: center; gap: .45rem; }
+.sky-tab svg { width: 1.05rem; height: 1.05rem; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+.sky-tab[aria-selected="true"] svg { fill: rgba(20, 42, 76, .16); }
+.sky-tab[aria-selected="true"] { box-shadow: 0 6px 18px rgba(227, 180, 75, .38); }
+.sky-rise { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s cubic-bezier(.2, .7, .2, 1); }
+.sky-rise.is-in { opacity: 1; transform: none; }
+.sky-dream__pic img, .sky-gift, .sky-calc, .sky-goal__box, .sky-church img { transition: transform .35s cubic-bezier(.2, .7, .2, 1), box-shadow .35s ease; }
+@media (hover: hover) { .sky-gift:hover { transform: translateY(-4px); box-shadow: 0 22px 48px rgba(10, 22, 48, .18); } .sky-dream__pic:hover img { transform: translateY(-4px) rotate(-1deg); } }
+.sky-gift { position: relative; border: 1px solid rgba(227, 180, 75, .35); overflow: hidden; }
+.sky-gift::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; background: linear-gradient(90deg, #e3b44b, #f7dc8b, #e3b44b); }
+.sky-gift h3 { font-family: var(--display); font-weight: 400; font-size: 1.5rem; }
+.sky-calc, .sky-goal__box { border: 1px solid rgba(247, 220, 139, .32); position: relative; }
+.sky-calc::after, .sky-goal__box::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: .35;
+  background-image: radial-gradient(circle, #fff 0 1px, transparent 1.6px), radial-gradient(circle, #f7dc8b 0 1.2px, transparent 1.9px); background-size: 151px 163px, 233px 197px; background-position: 20px 30px, 90px 110px; }
+.sky-calc > *, .sky-goal__box > * { position: relative; z-index: 1; }
+#gramma .sky-note { position: relative; max-width: 46rem; padding: clamp(1.4rem, 4vw, 2.4rem); border-radius: 20px; background: #fff; box-shadow: var(--shadow); border: 1px solid rgba(227, 180, 75, .35); }
+#gramma .sky-note::after { content: "✦"; position: absolute; right: 1.3rem; top: 1rem; font-size: 1.5rem; color: var(--brass); }
+.sky-calc__go { display: flex; flex-wrap: wrap; gap: .7rem; }
+.sky-calc__go .sky-btn[hidden] { display: none; }
+@media (prefers-reduced-motion: reduce) { .sky-hero h1 { animation: none; background-position: 100% 0; } .sky-hero__shoot, .sky-hero__stars { animation: none; } .sky-rise { opacity: 1; transform: none; transition: none; } }
 @media (max-width: 860px) { .sky-dream__in { grid-template-columns: 1fr; gap: 2rem; } .sky-dream__pic { max-width: 62vw; margin: 0 auto; } .sky-letter { grid-template-columns: 1fr; gap: 2rem; }
   .sky-hero__scene { right: 50%; transform: translateX(50%); width: min(92vw, 520px); } .sky-hero { padding-bottom: calc(min(92vw, 520px) * .5834 + 3rem); } }
 @media print { .sky-hero, .section.sky-dream { background: #fff !important; color: #000 !important; } .sky-hero h1, .sky-dream__text h2 { color: #000; } .sky-hero__scene, .sky-hero__hills, .sky-hero__stars, .sky-play, .sky-calc { display: none; } }

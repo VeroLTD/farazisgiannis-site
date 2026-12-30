@@ -1684,19 +1684,21 @@ def page_skylloura():
     weekly = ''.join(f'<button type="button" class="sky-chip sky-chip--coin" data-week="{n}" aria-pressed="{"true" if n == 1 else "false"}">{n} €</button>' for n in (1, 2, 5))
     ages = ''.join(f'<button type="button" class="sky-chip" data-age="{n}" aria-pressed="{"true" if n == 3 else "false"}">{esc(t)}</button>' for n, t in ((0, 'Μωρό'), (3, '3 χρονών'), (6, '6 χρονών'), (10, '10 χρονών')))
     monthly = ''.join(f'<button type="button" class="sky-chip sky-chip--coin" data-month="{n}" aria-pressed="{"true" if n == 50 else "false"}">{n} €</button>' for n in (50, 100, 200))
-    rates = ''.join(f'<button type="button" class="sky-chip" data-rate="{n}" aria-pressed="{"true" if n == 4 else "false"}">{esc(t)}</button>' for n, t in ((0, 'Χωρίς απόδοση'), (2, '2%'), (4, '4%'), (6, '6%')))
+    rates = ''.join(f'<button type="button" class="sky-chip" data-rate="{n}" aria-pressed="{"true" if n == 4 else "false"}">{esc(t)}</button>' for n, t in ((0, 'Χωρίς απόδοση'), (2, '2%'), (4, '4%'), (7, '7%')))
     return h + f"""<section class="sky-hero"><div class="sky-hero__stars" aria-hidden="true"></div>
+<span class="sky-hero__shoot" aria-hidden="true"></span>
 <div class="wrap sky-hero__in">
 <p class="sky-hero__kicker">Για τις οικογένειες της Σκυλλούρας</p>
 <h1>Με αγάπη για τη Σκυλλούρα</h1>
 <p class="sky-hero__lead">Καλή χρονιά 2027. Ο κουμπαράς των ονείρων, με το πρώτο ευρώ ήδη μέσα, και το μπρελόκ με την εκκλησία μας έφτασαν στα χέρια σας.</p>
+<ul class="sky-hero__chips"><li>Ο κουμπαράς των ονείρων</li><li>Το μπρελόκ της Σκυλλούρας</li><li>Χριστουγεννιάτικη Γιορτή 2027</li></ul>
 </div>
 <img class="sky-hero__scene" src="/assets/skylloura/skini.svg?v={ASSET_V}" alt="" width="1200" height="700" aria-hidden="true">
 <div class="sky-hero__hills" aria-hidden="true"></div></section>
 <nav class="sky-tabs" data-sky-tabs aria-label="Τι θέλετε να δείτε"><div class="wrap sky-tabs__in">
-<a class="sky-tab" href="#paidia" data-sky-tab="paidia">Παιδιά</a>
-<a class="sky-tab" href="#goneis" data-sky-tab="goneis">Γονείς</a>
-<a class="sky-tab" href="#dora" data-sky-tab="dora">Τα δώρα</a>
+<a class="sky-tab" href="#paidia" data-sky-tab="paidia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.7 6 6.5.7-4.9 4.4 1.4 6.4L12 16.8 6.3 20.1l1.4-6.4L2.8 9.3l6.5-.7z"/></svg><span>Παιδιά</span></a>
+<a class="sky-tab" href="#goneis" data-sky-tab="goneis"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3s-7.4-4.5-7.4-9.9A4.2 4.2 0 0 1 12 7.9a4.2 4.2 0 0 1 7.4 2.5c0 5.4-7.4 9.9-7.4 9.9z"/></svg><span>Γονείς</span></a>
+<a class="sky-tab" href="#dora" data-sky-tab="dora"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h16v10H4zM3 6.5h18V10H3zM12 6.5V20M12 6.5C10 3 6.5 3.4 7 5.4c.4 1.5 3 1.1 5 1.1zm0 0c2-3.5 5.5-3.1 5 -1.1-.4 1.5-3 1.1-5 1.1z"/></svg><span>Τα δώρα</span></a>
 </div></nav>
 <div class="sky-panel" id="paidia" data-sky-panel="paidia">
 <section class="section sky-dream" id="oneira"><div class="wrap sky-dream__in">
@@ -1783,8 +1785,8 @@ def page_skylloura():
 <div class="sky-chart" data-calc-chart aria-hidden="true"></div>
 <p class="sky-calc__more" data-calc-more></p>
 </div>
-<p class="sky-calc__note">Υποθετικό παράδειγμα, για να φανεί τι κάνει ο χρόνος. Δεν είναι πρόβλεψη ούτε εγγύηση απόδοσης και δεν αφορά συγκεκριμένο προϊόν. Οι αποδόσεις αλλάζουν και μπορεί να είναι χαμηλότερες, ή και αρνητικές. Δεν υπολογίζονται έξοδα και φόροι.</p>
-<p class="sky-calc__go"><a class="sky-btn sky-btn--gold" href="#elegxos">Να το δούμε μαζί για τη δική σας οικογένεια</a></p>
+<p class="sky-calc__note">Υποθετικό παράδειγμα, για να φανεί τι κάνει ο χρόνος. Δεν είναι πρόβλεψη ούτε εγγύηση απόδοσης και δεν αφορά συγκεκριμένο προϊόν. Οι αποδόσεις αλλάζουν και μπορεί να είναι χαμηλότερες. Τα πραγματικά ποσά εξαρτώνται από το πρόγραμμα που θα επιλέξετε, και τα βλέπουμε μαζί αναλυτικά.</p>
+<p class="sky-calc__go"><a class="sky-btn sky-btn--gold" href="#elegxos">Να το δούμε μαζί για τη δική σας οικογένεια</a><button type="button" class="sky-btn" data-sky-share hidden>Στείλτε τη σελίδα</button></p>
 </div>
 </div></section>
 <section class="section" id="elegxos"><div class="wrap sky-check">
