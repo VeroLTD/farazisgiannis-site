@@ -902,6 +902,38 @@ button.sky-btn { font: inherit; font-weight: 600; cursor: pointer; }
 .sky-church { margin: 0; }
 .sky-church img { display: block; width: 100%; height: auto; border-radius: var(--r); box-shadow: var(--shadow); }
 .sky-church figcaption { text-align: center; font-family: var(--display); font-style: italic; color: var(--brass-deep); font-size: .98rem; margin-top: .8rem; }
+/* Σκυλλούρα: numbered steps, number cards and the year-by-year chart (owner 30 Dec 16:23) */
+.sky-play, .sky-calc { counter-reset: skystep; }
+.sky-play .sky-dream__q, .sky-calc .sky-calc__q { display: flex; align-items: center; gap: .7rem; }
+.sky-play .sky-dream__q::before, .sky-calc .sky-calc__q::before { counter-increment: skystep; content: counter(skystep); flex: none; display: grid; place-items: center; width: 2.1rem; height: 2.1rem; border-radius: 50%; font-family: var(--sans, inherit); font-size: 1rem; font-weight: 700; color: #142a4c; background: linear-gradient(180deg, #f7dc8b, #e3b44b); box-shadow: 0 0 0 4px rgba(247, 220, 139, .18); }
+.sky-result .sky-dream__q { margin-top: 0; }
+.sky-result__years { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; }
+.sky-result__years li { display: flex; flex-direction: column; gap: .35rem; padding: .8rem .7rem .75rem; border-radius: 14px; background: rgba(255, 255, 255, .06); border: 1px solid rgba(247, 220, 139, .28); font-size: .86rem; }
+.sky-result__years li span { color: #cfd9ea; }
+.sky-result__years strong { order: 2; text-align: left; font-family: var(--display); font-weight: 400; font-size: clamp(1.35rem, 5.6vw, 2rem); line-height: 1.1; font-variant-numeric: tabular-nums; }
+.sky-result__years i { order: 3; height: .45rem; margin-top: .2rem; }
+.sky-calc__out .sky-calc__q { margin-top: 0; }
+.sky-calc__big { margin: 0 0 1rem; display: grid; gap: .2rem; }
+.sky-calc__big span { color: #cfd9ea; font-size: .95rem; }
+.sky-calc__big strong { font-family: var(--display); font-weight: 400; font-size: clamp(2.6rem, 11vw, 4rem); line-height: 1; color: #f7dc8b; font-variant-numeric: tabular-nums; }
+.sky-calc__split { display: flex; height: 1rem; border-radius: 999px; overflow: hidden; background: rgba(255, 255, 255, .12); }
+.sky-calc__split b { display: block; height: 100%; width: 0; background: #8fa6cf; transition: width .6s ease; }
+.sky-calc__split b.is-gain { background: linear-gradient(90deg, #e3b44b, #f7dc8b); }
+.sky-calc__legend { list-style: none; margin: .9rem 0 0; padding: 0; display: grid; gap: .5rem; }
+.sky-calc__legend li { display: grid; grid-template-columns: auto 1fr auto; gap: .6rem; align-items: center; }
+.sky-calc__legend i { width: .8rem; height: .8rem; border-radius: 3px; background: #8fa6cf; }
+.sky-calc__legend .is-gain i { background: #f0c868; }
+.sky-calc__legend strong { font-size: 1.15rem; white-space: nowrap; font-variant-numeric: tabular-nums; color: #fff; }
+.sky-calc__legend .is-gain strong { color: #f7dc8b; }
+.sky-chart__cap { margin: 1.5rem 0 .6rem; font-size: .9rem; color: #cfd9ea; }
+.sky-chart { display: flex; align-items: flex-end; gap: clamp(2px, 1vw, 6px); height: 9.5rem; padding-bottom: 1.4rem; border-bottom: 1px solid rgba(255, 255, 255, .18); position: relative; }
+.sky-chart__col { flex: 1 1 0; min-width: 0; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; position: relative; }
+.sky-chart__col b { display: block; background: #8fa6cf; transition: height .5s ease; }
+.sky-chart__col b.is-gain { background: linear-gradient(180deg, #f7dc8b, #e3b44b); border-radius: 4px 4px 0 0; }
+.sky-chart__col b:only-of-type, .sky-chart__col b.is-gain[style*="height: 0.00%"] + b { border-radius: 4px 4px 0 0; }
+.sky-chart__col span { position: absolute; left: 50%; bottom: -1.35rem; transform: translateX(-50%); font-size: .72rem; color: #cfd9ea; font-variant-numeric: tabular-nums; }
+.sky-panel .booklet-steps li { border-top: 3px solid var(--brass); }
+.sky-panel .booklet-steps li::before { width: 54px; height: 54px; font-size: 1.6rem; color: #f7dc8b; background: linear-gradient(180deg, #0a1630, #1f3f73); }
 @media (max-width: 860px) { .sky-dream__in { grid-template-columns: 1fr; gap: 2rem; } .sky-dream__pic { max-width: 62vw; margin: 0 auto; } .sky-letter { grid-template-columns: 1fr; gap: 2rem; }
   .sky-hero__scene { right: 50%; transform: translateX(50%); width: min(92vw, 520px); } .sky-hero { padding-bottom: calc(min(92vw, 520px) * .5834 + 3rem); } }
 @media print { .sky-hero, .section.sky-dream { background: #fff !important; color: #000 !important; } .sky-hero h1, .sky-dream__text h2 { color: #000; } .sky-hero__scene, .sky-hero__hills, .sky-hero__stars, .sky-play, .sky-calc { display: none; } }

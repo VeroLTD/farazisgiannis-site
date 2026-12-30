@@ -86,6 +86,24 @@
   });
 })();
 
+// Numbers that run up (or down) to their new value; with «reduce motion» they simply change.
+var skyCount = (function () {
+  var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  return function (el, to, fmt) {
+    var from = typeof el._v === 'number' ? el._v : 0; el._v = to;
+    if (el._raf) cancelAnimationFrame(el._raf);
+    if (calm || !window.requestAnimationFrame || from === to) { el.textContent = fmt(to); return; }
+    var t0 = null;
+    function step(t) {
+      if (t0 === null) t0 = t;
+      var k = Math.min(1, (t - t0) / 650), e = 1 - Math.pow(1 - k, 3);
+      el.textContent = fmt(Math.round(from + (to - from) * e));
+      if (k < 1) el._raf = requestAnimationFrame(step);
+    }
+    el._raf = requestAnimationFrame(step);
+  };
+})();
+
 // «Ο κουμπαράς των ονείρων»: the child picks a dream and a weekly coin, and sees what the money box will hold.
 // Plain sums of what the child puts in (the first euro is already inside); nothing is stored or sent anywhere.
 (function () {
@@ -105,7 +123,7 @@
   function show() {
     var top = sum(5);
     [1, 3, 5].forEach(function (y) {
-      box.querySelector('[data-sky-sum="' + y + '"]').textContent = euro(sum(y));
+      skyCount(box.querySelector('[data-sky-sum="' + y + '"]'), sum(y), euro);
       box.querySelector('[data-sky-bar="' + y + '"]').style.width = Math.max(4, Math.round(sum(y) / top * 100)) + '%';
     });
     line.textContent = '';
@@ -249,12 +267,23 @@
     var years = 18 - age, n = years * 12, paid = month * n, i = rate / 100 / 12;
     var grown = i ? month * (Math.pow(1 + i, n) - 1) / i : paid;
     q('[data-calc-when]').textContent = 'Σε ' + years + ' χρόνια, όταν το παιδί γίνει 18:';
-    q('[data-calc-paid]').textContent = euro(paid);
-    q('[data-calc-grown]').textContent = euro(grown);
+    skyCount(q('[data-calc-paid]'), Math.round(paid), euro);
+    skyCount(q('[data-calc-grown]'), Math.round(grown), euro);
+    skyCount(q('[data-calc-gain]'), Math.round(grown - paid), euro);
+    // one column per year: what was paid in (below) and what time would have added (above)
+    var chart = q('[data-calc-chart]'); chart.textContent = '';
+    for (var y = 1; y <= years; y++) {
+      var py = month * 12 * y, gy = i ? month * (Math.pow(1 + i, 12 * y) - 1) / i : py;
+      var col = document.createElement('div'); col.className = 'sky-chart__col';
+      var a = document.createElement('b'); a.className = 'is-gain'; a.style.height = ((gy - py) / grown * 100).toFixed(2) + '%';
+      var b2 = document.createElement('b'); b2.style.height = (py / grown * 100).toFixed(2) + '%';
+      var lab = document.createElement('span'); lab.textContent = (y === 1 || y === years || (age + y) % 3 === 0) ? String(age + y) : '';
+      col.appendChild(a); col.appendChild(b2); col.appendChild(lab); chart.appendChild(col);
+    }
     q('[data-calc-label]').textContent = rate ? 'Με υποθετική απόδοση ' + rate + '% τον χρόνο' : 'Χωρίς καμία απόδοση';
-    q('[data-calc-bar="paid"]').style.width = Math.round(paid / grown * 100) + '%';
-    q('[data-calc-bar="grown"]').style.width = '100%';
-    q('[data-calc-more]').textContent = rate ? 'Η διαφορά, ' + euro(grown - paid) + ', είναι ό,τι θα είχε προσθέσει ο χρόνος σε αυτό το παράδειγμα. Όσο πιο νωρίς ξεκινά κανείς, τόσο μεγαλύτερη γίνεται.' : '';
+    q('[data-calc-bar="paid"]').style.width = (paid / grown * 100).toFixed(2) + '%';
+    q('[data-calc-bar="grown"]').style.width = ((grown - paid) / grown * 100).toFixed(2) + '%';
+    q('[data-calc-more]').textContent = rate ? 'Οι αριθμοί κάτω από τις στήλες είναι η ηλικία του παιδιού. Όσο πιο νωρίς ξεκινά κανείς, τόσο μεγαλύτερο γίνεται το χρυσό κομμάτι.' : 'Οι αριθμοί κάτω από τις στήλες είναι η ηλικία του παιδιού.';
     out.hidden = false;
   }
   function press(t) {

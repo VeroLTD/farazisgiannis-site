@@ -1712,6 +1712,7 @@ def page_skylloura():
 <p class="sky-dream__q" id="sky-q2">Πόσα θα ρίχνεις κάθε εβδομάδα;</p>
 <div class="sky-chips" role="group" aria-labelledby="sky-q2">{weekly}<label class="sky-own"><span>Άλλο ποσό</span><input type="number" inputmode="numeric" min="1" max="500" step="1" data-sky-own placeholder="π.χ. 3" aria-label="Άλλο ποσό την εβδομάδα, σε ευρώ"><em>€</em></label></div>
 <div class="sky-result" data-sky-result hidden>
+<p class="sky-dream__q">Δες πού φτάνεις</p>
 <p class="sky-result__line" data-sky-line aria-live="polite"></p>
 <ul class="sky-result__years">
 <li><span>Σε 1 χρόνο</span><i><b data-sky-bar="1"></b></i><strong data-sky-sum="1"></strong></li>
@@ -1769,12 +1770,17 @@ def page_skylloura():
 <div class="sky-chips" role="group" aria-labelledby="sky-c2">{monthly}<label class="sky-own"><span>Άλλο ποσό</span><input type="number" inputmode="numeric" min="5" max="5000" step="5" data-calc-own placeholder="π.χ. 80" aria-label="Άλλο ποσό τον μήνα, σε ευρώ"><em>€</em></label></div>
 <p class="sky-calc__q" id="sky-c3">Με ποια υποθετική ετήσια απόδοση;</p>
 <div class="sky-chips" role="group" aria-labelledby="sky-c3">{rates}</div>
-<div class="sky-calc__out" data-calc-out hidden aria-live="polite">
+<div class="sky-calc__out" data-calc-out hidden>
+<p class="sky-calc__q">Το αποτέλεσμα</p>
 <p class="sky-calc__when" data-calc-when></p>
-<ul class="sky-calc__rows">
-<li><span>Όσα θα έχετε βάλει</span><i><b data-calc-bar="paid"></b></i><strong data-calc-paid></strong></li>
-<li class="is-grown"><span data-calc-label></span><i><b data-calc-bar="grown"></b></i><strong data-calc-grown></strong></li>
+<p class="sky-calc__big" aria-live="polite"><span data-calc-label></span><strong data-calc-grown></strong></p>
+<div class="sky-calc__split" aria-hidden="true"><b data-calc-bar="paid"></b><b class="is-gain" data-calc-bar="grown"></b></div>
+<ul class="sky-calc__legend">
+<li><i></i><span>Όσα θα έχετε βάλει εσείς</span><strong data-calc-paid></strong></li>
+<li class="is-gain"><i></i><span>Όσα θα είχε προσθέσει ο χρόνος</span><strong data-calc-gain></strong></li>
 </ul>
+<p class="sky-chart__cap">Πώς μεγαλώνει, χρόνο με τον χρόνο</p>
+<div class="sky-chart" data-calc-chart aria-hidden="true"></div>
 <p class="sky-calc__more" data-calc-more></p>
 </div>
 <p class="sky-calc__note">Υποθετικό παράδειγμα, για να φανεί τι κάνει ο χρόνος. Δεν είναι πρόβλεψη ούτε εγγύηση απόδοσης και δεν αφορά συγκεκριμένο προϊόν. Οι αποδόσεις αλλάζουν και μπορεί να είναι χαμηλότερες, ή και αρνητικές. Δεν υπολογίζονται έξοδα και φόροι.</p>
