@@ -1679,8 +1679,8 @@ def page_skylloura():
     kids = ''.join(f'<label class="when__opt"><input type="radio" name="children" value="{v}"><span>{v}</span></label>' for v in ('1', '2', '3', '4+'))
     interests = ''.join(f'<label class="when__opt"><input type="checkbox" name="interest" value="{esc(v)}"><span>{esc(v)}</span></label>' for v in SKYLLOURA_INTERESTS)
     times = ''.join(f'<label class="when__opt"><input type="radio" name="when" value="{v}"><span>{v}</span></label>' for v in ('Πρωί', 'Απόγευμα', 'Βράδυ'))
-    dreams = ''.join(f'<button type="button" class="sky-chip" data-dream="{esc(k)}" aria-pressed="false">{esc(v)}</button>'
-                     for k, v in (('για ένα ποδήλατο', 'Ένα ποδήλατο'), ('για τις σπουδές σου', 'Οι σπουδές μου'), ('για ένα ταξίδι', 'Ένα ταξίδι'), ('για το δικό σου όνειρο', 'Κάτι δικό μου')))
+    dreams = ''.join(f'<button type="button" class="sky-chip" data-dream="{esc(k)}" data-card="{esc(c)}" aria-pressed="false">{esc(v)}</button>'
+                     for k, v, c in (('για ένα ποδήλατο', 'Ένα ποδήλατο', 'ένα ποδήλατο'), ('για τις σπουδές σου', 'Οι σπουδές μου', 'τις σπουδές μου'), ('για ένα ταξίδι', 'Ένα ταξίδι', 'ένα ταξίδι'), ('για το δικό σου όνειρο', 'Κάτι δικό μου', 'το δικό μου όνειρο')))
     weekly = ''.join(f'<button type="button" class="sky-chip sky-chip--coin" data-week="{n}" aria-pressed="{"true" if n == 1 else "false"}">{n} €</button>' for n in (1, 2, 5))
     ages = ''.join(f'<button type="button" class="sky-chip" data-age="{n}" aria-pressed="{"true" if n == 3 else "false"}">{esc(t)}</button>' for n, t in ((0, 'Μωρό'), (3, '3 χρονών'), (6, '6 χρονών'), (10, '10 χρονών')))
     monthly = ''.join(f'<button type="button" class="sky-chip sky-chip--coin" data-month="{n}" aria-pressed="{"true" if n == 50 else "false"}">{n} €</button>' for n in (50, 100, 200))
@@ -1689,11 +1689,16 @@ def page_skylloura():
 <div class="wrap sky-hero__in">
 <p class="sky-hero__kicker">Για τις οικογένειες της Σκυλλούρας</p>
 <h1>Με αγάπη για τη Σκυλλούρα</h1>
-<p class="sky-hero__lead">Καλή χρονιά 2027. Ο κουμπαράς των ονείρων έφτασε στα χέρια του παιδιού σας, με το πρώτο ευρώ ήδη μέσα.</p>
-<p class="sky-hero__go"><a class="sky-btn sky-btn--gold" href="#oneira">Για τα παιδιά</a><a class="sky-btn" href="#goneis">Για τους γονείς</a></p>
+<p class="sky-hero__lead">Καλή χρονιά 2027. Ο κουμπαράς των ονείρων, με το πρώτο ευρώ ήδη μέσα, και το μπρελόκ με την εκκλησία μας έφτασαν στα χέρια σας.</p>
 </div>
 <img class="sky-hero__scene" src="/assets/skylloura/skini.svg?v={ASSET_V}" alt="" width="1200" height="700" aria-hidden="true">
 <div class="sky-hero__hills" aria-hidden="true"></div></section>
+<nav class="sky-tabs" data-sky-tabs aria-label="Τι θέλετε να δείτε"><div class="wrap sky-tabs__in">
+<a class="sky-tab" href="#paidia" data-sky-tab="paidia">Για τα παιδιά</a>
+<a class="sky-tab" href="#goneis" data-sky-tab="goneis">Για τους γονείς</a>
+<a class="sky-tab" href="#dora" data-sky-tab="dora">Τα δώρα μας</a>
+</div></nav>
+<div class="sky-panel" id="paidia" data-sky-panel="paidia">
 <section class="section sky-dream" id="oneira"><div class="wrap sky-dream__in">
 <figure class="sky-dream__pic" data-sky-can><picture><source type="image/webp" srcset="/assets/skylloura/koumparas-oneiron-480.webp 480w, /assets/skylloura/koumparas-oneiron-900.webp 900w" sizes="(max-width: 860px) 62vw, 340px">
 <img src="/assets/skylloura/koumparas-oneiron-900.jpg" srcset="/assets/skylloura/koumparas-oneiron-480.jpg 480w, /assets/skylloura/koumparas-oneiron-900.jpg 900w" sizes="(max-width: 860px) 62vw, 340px" alt="Ο κουμπαράς των ονείρων: νυχτερινός ουρανός με αστέρια, χρυσά νομίσματα, ένας χιονάνθρωπος και χώρος για το όνομα του παιδιού" width="900" height="1271" loading="lazy"></picture></figure>
@@ -1718,16 +1723,33 @@ def page_skylloura():
 </div>
 <p class="sky-dream__motto">Κάθε μεγάλο όνειρο ξεκινά με το πρώτο ευρώ.</p>
 </div></div></section>
-<section class="section" id="goneis"><div class="wrap sky-letter">
+<section class="section sky-goal" id="stoxos"><div class="wrap">
+<div class="section-head"><hr class="rule"><h2>Η κάρτα του στόχου μου</h2></div>
+<p class="sky-lead">Γράψε το όνομά σου και πόσο κοστίζει το όνειρό σου. Θα δεις σε πόσες εβδομάδες το φτάνεις, και θα φτιάξουμε μια κάρτα με αστέρια: χρωματίζεις ένα κάθε φορά που ρίχνεις το νόμισμα της εβδομάδας.</p>
+<div class="sky-goal__box" data-sky-goal>
+<div class="sky-goal__fields">
+<label class="sky-goal__f"><span>Το όνομά μου</span><input type="text" maxlength="18" autocomplete="off" data-goal-name placeholder="π.χ. Μαρία"></label>
+<label class="sky-goal__f"><span>Το όνειρό μου κοστίζει</span><span class="sky-goal__eur"><input type="number" inputmode="numeric" min="2" max="5000" step="1" data-goal-cost placeholder="π.χ. 120"><em>€</em></span></label>
+</div>
+<p class="sky-goal__line" data-goal-line aria-live="polite">Διάλεξε πιο πάνω πόσα θα ρίχνεις κάθε εβδομάδα και γράψε εδώ πόσο κοστίζει το όνειρό σου.</p>
+<p class="sky-goal__go"><button type="button" class="sky-btn sky-btn--gold" data-goal-make>Φτιάξε την κάρτα μου</button></p>
+<div class="sky-goal__card" data-goal-card hidden>
+<img data-goal-img alt="Η κάρτα του στόχου μου, με ένα αστέρι για κάθε εβδομάδα" width="1080" height="1350">
+<p class="sky-goal__save"><a class="sky-btn sky-btn--gold" data-goal-save download="karta-stoxou-skylloura.png" href="#">Αποθήκευση της κάρτας</a></p>
+<p class="sky-goal__hint">Στο κινητό μπορείς και να κρατήσεις πατημένη την εικόνα για να την αποθηκεύσεις στις φωτογραφίες. Τύπωσέ την και κόλλησέ την δίπλα στον κουμπαρά.</p>
+</div>
+<p class="sky-goal__note">Το όνομα μένει στη συσκευή σας. Δεν αποθηκεύεται και δεν στέλνεται πουθενά.</p>
+</div>
+</div></section>
+</div>
+<div class="sky-panel" id="goneis" data-sky-panel="goneis">
+<section class="section" id="gramma"><div class="wrap">
 <div class="booklet-parents sky-note">
 <div class="section-head"><hr class="rule"><h2>Λίγα λόγια από τον Γιάννη</h2></div>
 <p>Χάρηκα πολύ που ήμουν μαζί σας στη Χριστουγεννιάτικη Γιορτή της Σκυλλούρας. Ευχαριστώ θερμά το Κοινοτικό Συμβούλιο και το σωματείο Εθνική Σκυλλούρας για τη φιλοξενία.</p>
-<p>Ο κουμπαράς που πήρε το παιδί σας κρύβει μια απλή ιδέα: κάθε μεγάλο όνειρο ξεκινά με το πρώτο ευρώ. Εδώ θα βρείτε τρεις απλές σκέψεις για το μέλλον των παιδιών μας. Κι αν θέλετε, είμαι εδώ για μια κουβέντα, χωρίς καμία υποχρέωση.</p>
+<p>Ο κουμπαράς που πήρε το παιδί σας κρύβει μια απλή ιδέα: κάθε μεγάλο όνειρο ξεκινά με το πρώτο ευρώ. Το μπρελόκ με την εκκλησία μας είναι για να θυμόμαστε από πού ερχόμαστε. Εδώ θα βρείτε τρεις απλές σκέψεις για το μέλλον των παιδιών μας. Κι αν θέλετε, είμαι εδώ για μια κουβέντα, χωρίς καμία υποχρέωση.</p>
 <p class="booklet-sign">Γιάννης Φαραζής</p>
 </div>
-<figure class="sky-church"><picture><source type="image/webp" srcset="/assets/skylloura/ekklisia-prin-1974-640.webp 640w, /assets/skylloura/ekklisia-prin-1974-1100.webp 1100w" sizes="(max-width: 860px) 100vw, 460px">
-<img src="/assets/skylloura/ekklisia-prin-1974-1100.jpg" srcset="/assets/skylloura/ekklisia-prin-1974-640.jpg 640w, /assets/skylloura/ekklisia-prin-1974-1100.jpg 1100w" sizes="(max-width: 860px) 100vw, 460px" alt="Η εκκλησία της Σκυλλούρας με το καμπαναριό της, σε φωτογραφία πριν το 1974" width="1100" height="821" loading="lazy"></picture>
-<figcaption>Η εκκλησία της Σκυλλούρας, πριν το 1974. Και του χρόνου στο χωριό.</figcaption></figure>
 </div></section>
 <section class="section tint"><div class="wrap">
 <div class="section-head"><hr class="rule"><h2>Τρεις απλές ιδέες για το μέλλον των παιδιών</h2></div>
@@ -1781,6 +1803,36 @@ def page_skylloura():
 </form>
 <div class="form callback-done" data-sky-done hidden tabindex="-1"><h3>Ευχαριστώ πολύ!</h3><p>Θα σας καλέσω μέσα στις επόμενες μέρες. Καλή χρονιά! — Γιάννης</p></div>
 </div></section>
+</div>
+<div class="sky-panel" id="dora" data-sky-panel="dora">
+<section class="section sky-gifts"><div class="wrap">
+<div class="section-head"><hr class="rule"><h2>Δύο δώρα από τη γιορτή μας</h2></div>
+<p class="sky-lead">Ένα για το αύριο και ένα για τις ρίζες μας.</p>
+<div class="sky-gifts__grid">
+<article class="sky-gift">
+<figure class="sky-gift__pic sky-gift__pic--can"><picture><source type="image/webp" srcset="/assets/skylloura/koumparas-oneiron-480.webp 480w" sizes="220px"><img src="/assets/skylloura/koumparas-oneiron-480.jpg" alt="Ο κουμπαράς των ονείρων" width="480" height="678" loading="lazy"></picture></figure>
+<h3>Ο κουμπαράς των ονείρων</h3>
+<p>Για το παιδί. Έχει χώρο για το όνομά του και το πρώτο ευρώ ήδη μέσα. Κάθε νόμισμα που πέφτει είναι ένα βήμα προς κάτι που το ίδιο διάλεξε.</p>
+<p><a class="sky-link" href="#oneira">Παίξε με τον κουμπαρά</a></p>
+</article>
+<article class="sky-gift">
+<div class="sky-gift__two">
+<figure class="sky-gift__pic"><picture><source type="image/webp" srcset="/assets/skylloura/mprelok-mprosta-480.webp 480w, /assets/skylloura/mprelok-mprosta-900.webp 900w" sizes="(max-width: 860px) 44vw, 250px"><img src="/assets/skylloura/mprelok-mprosta-900.jpg" alt="Το μπρελόκ από μπροστά: η εκκλησία της Σκυλλούρας με το καμπαναριό της και η λέξη ΣΚΥΛΛΟΥΡΑ" width="900" height="797" loading="lazy"></picture><figcaption>Μπροστά</figcaption></figure>
+<figure class="sky-gift__pic"><picture><source type="image/webp" srcset="/assets/skylloura/mprelok-piso-480.webp 480w, /assets/skylloura/mprelok-piso-900.webp 900w" sizes="(max-width: 860px) 44vw, 250px"><img src="/assets/skylloura/mprelok-piso-900.jpg" alt="Το μπρελόκ από πίσω: το τηλέφωνο, το σήμα του Γιάννη Φαραζή και ένας κωδικός QR" width="900" height="797" loading="lazy"></picture><figcaption>Πίσω</figcaption></figure>
+</div>
+<h3>Το μπρελόκ της Σκυλλούρας</h3>
+<p>Για όλη την οικογένεια. Δείχνει την εκκλησία του χωριού μας όπως ήταν πριν το 1974, για να τη βλέπουμε κάθε μέρα μαζί με τα κλειδιά του σπιτιού. Στην πίσω πλευρά θα βρείτε το τηλέφωνό μου και έναν κωδικό QR.</p>
+</article>
+</div>
+<div class="sky-gifts__church">
+<figure class="sky-church"><picture><source type="image/webp" srcset="/assets/skylloura/ekklisia-prin-1974-640.webp 640w, /assets/skylloura/ekklisia-prin-1974-1100.webp 1100w" sizes="(max-width: 860px) 100vw, 460px">
+<img src="/assets/skylloura/ekklisia-prin-1974-1100.jpg" srcset="/assets/skylloura/ekklisia-prin-1974-640.jpg 640w, /assets/skylloura/ekklisia-prin-1974-1100.jpg 1100w" sizes="(max-width: 860px) 100vw, 460px" alt="Η εκκλησία της Σκυλλούρας με το καμπαναριό της, σε φωτογραφία πριν το 1974" width="1100" height="821" loading="lazy"></picture>
+<figcaption>Η εκκλησία της Σκυλλούρας, πριν το 1974. Και του χρόνου στο χωριό.</figcaption></figure>
+<div class="sky-gifts__words"><h3>Από πού ξεκινά το μπρελόκ</h3>
+<p>Από αυτή τη φωτογραφία. Η εκκλησία και το καμπαναριό της, όπως τα θυμούνται οι παλιότεροι και όπως θέλουμε να τα γνωρίσουν τα παιδιά μας.</p></div>
+</div>
+</div></section>
+</div>
 <section class="section tint"><div class="wrap sky-me">
 <p class="booklet-sign">Γιάννης Φαραζής<small>Ασφαλιστικός Σύμβουλος · <a href="tel:{TEL}">{PHONE}</a></small></p>
 <p class="sky-motto">Μαζί σου κάθε στιγμή</p>

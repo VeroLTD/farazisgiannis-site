@@ -132,6 +132,107 @@
     own.parentNode.classList.add('is-on'); show();
   });
   show();
+
+  // «Η κάρτα του στόχου μου»: how many weeks until the dream, and a card with one star per week to colour in.
+  // Drawn in this browser on a canvas; the name is never stored or sent.
+  var goal = document.querySelector('[data-sky-goal]');
+  if (!goal) return;
+  var gName = goal.querySelector('[data-goal-name]'), gCost = goal.querySelector('[data-goal-cost]'), gLine = goal.querySelector('[data-goal-line]');
+  var gCard = goal.querySelector('[data-goal-card]'), gImg = goal.querySelector('[data-goal-img]'), gSave = goal.querySelector('[data-goal-save]');
+  var cardDream = '';
+  function weeks() { var c = Math.floor(Number(gCost.value)); return c >= 2 ? Math.ceil((Math.min(c, 5000) - 1) / week) : 0; }
+  function span(w) {
+    if (w <= 8) return '';
+    if (w < 52) return ', δηλαδή περίπου ' + Math.round(w / 4.345) + ' μήνες';
+    var y = Math.round(w / 52 * 2) / 2;
+    return ', δηλαδή περίπου ' + String(y).replace('.', ',') + (y === 1 ? ' χρόνο' : ' χρόνια');
+  }
+  function goalLine() {
+    var w = weeks();
+    if (!w) { gLine.textContent = 'Διάλεξε πιο πάνω πόσα θα ρίχνεις κάθε εβδομάδα και γράψε εδώ πόσο κοστίζει το όνειρό σου.'; return; }
+    gLine.textContent = '';
+    gLine.appendChild(document.createTextNode('Με ' + week + ' € την εβδομάδα θα το φτάσεις σε '));
+    var b = document.createElement('b'); b.textContent = w + (w === 1 ? ' εβδομάδα' : ' εβδομάδες'); gLine.appendChild(b);
+    gLine.appendChild(document.createTextNode(span(w) + '.'));
+  }
+  function star(x, cx, cy, r, fill) {
+    x.beginPath();
+    for (var i = 0; i < 10; i++) { var a = -Math.PI / 2 + i * Math.PI / 5, q = i % 2 ? r * 0.45 : r; x[i ? 'lineTo' : 'moveTo'](cx + q * Math.cos(a), cy + q * Math.sin(a)); }
+    x.closePath(); if (fill) { x.fillStyle = fill; x.fill(); } else x.stroke();
+  }
+  function draw() {
+    var W = 1080, H = 1350, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+    var x = cv.getContext('2d'), g = x.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, '#0a1630'); g.addColorStop(0.6, '#142a4c'); g.addColorStop(1, '#24447f'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+    var seed = 7; function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+    for (var i = 0; i < 150; i++) { x.globalAlpha = 0.35 + rnd() * 0.6; x.fillStyle = rnd() > 0.8 ? '#f7dc8b' : '#fff'; x.beginPath(); x.arc(rnd() * W, rnd() * H * 0.7, 1 + rnd() * 2.2, 0, 7); x.fill(); }
+    x.globalAlpha = 1;
+    var serif = (getComputedStyle(gLine).fontFamily || 'Georgia') + ', Georgia, serif', sans = (getComputedStyle(document.body).fontFamily || 'Arial') + ', Arial, sans-serif';
+    x.textAlign = 'center'; x.fillStyle = '#f7dc8b'; x.font = '600 30px ' + sans; x.fillText('Σ Κ Υ Λ Λ Ο Υ Ρ Α   2 0 2 7', W / 2, 96);
+    x.fillStyle = '#fff'; x.font = '64px ' + serif; x.fillText('Ο κουμπαράς των ονείρων', W / 2, 190);
+    var name = (gName.value || '').replace(/\s+/g, ' ').trim().slice(0, 18);
+    x.fillStyle = '#f7dc8b'; x.font = '112px ' + serif; x.fillText(name || 'Το όνειρό μου', W / 2, 340);
+    x.fillStyle = '#e9eef7'; x.font = '44px ' + serif; x.fillText('Μαζεύω για ' + (cardDream || 'το όνειρό μου'), W / 2, 420);
+    var w = weeks(), cost = Math.min(Math.floor(Number(gCost.value)) || 0, 5000);
+    x.font = '600 36px ' + sans; x.fillStyle = '#fff';
+    x.fillText((cost ? 'Στόχος ' + euro(cost) + '  ·  ' : '') + week + ' € κάθε εβδομάδα' + (w ? '  ·  ' + w + (w === 1 ? ' εβδομάδα' : ' εβδομάδες') : ''), W / 2, 500);
+    var n = w ? Math.min(w, 60) : 52, cols = n <= 24 ? 6 : n <= 40 ? 8 : 10, rows = Math.ceil(n / cols), cell = Math.min(92, (W - 200) / cols), r = cell * 0.34;
+    var top = 580 + (620 - rows * cell) / 2, left = (W - cols * cell) / 2;
+    x.strokeStyle = '#f7dc8b'; x.lineWidth = 4; x.lineJoin = 'round';
+    for (var k = 0; k < n; k++) { var cx = left + (k % cols + 0.5) * cell, cy = top + (Math.floor(k / cols) + 0.5) * cell; if (k === 0) star(x, cx, cy, r, '#f7dc8b'); else star(x, cx, cy, r); }
+    x.fillStyle = '#cfd9ea'; x.font = '32px ' + sans;
+    x.fillText('Χρωμάτισε ένα αστέρι κάθε φορά που ρίχνεις το νόμισμα της εβδομάδας.', W / 2, 1238);
+    x.fillStyle = '#f7dc8b'; x.font = 'italic 40px ' + serif; x.fillText('Κάθε μεγάλο όνειρο ξεκινά με το πρώτο ευρώ.', W / 2, 1300);
+    return cv.toDataURL('image/png');
+  }
+  box.addEventListener('click', function (e) {
+    var t = e.target.closest ? e.target.closest('[data-card]') : null;
+    if (t) cardDream = t.getAttribute('data-card');
+    goalLine();
+  });
+  if (own) own.addEventListener('input', goalLine);
+  gCost.addEventListener('input', goalLine);
+  goal.querySelector('[data-goal-make]').addEventListener('click', function () {
+    var go = function () { var url = draw(); gImg.src = url; gSave.href = url; gCard.hidden = false; };
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(go, go); else go();
+  });
+})();
+
+// The three tabs (children, parents, the gifts). Without scripts every part simply shows one under the other.
+(function () {
+  var nav = document.querySelector('[data-sky-tabs]');
+  if (!nav) return;
+  var tabs = nav.querySelectorAll('[data-sky-tab]'), panels = document.querySelectorAll('[data-sky-panel]');
+  function show(name) {
+    for (var i = 0; i < panels.length; i++) panels[i].hidden = panels[i].getAttribute('data-sky-panel') !== name;
+    for (var k = 0; k < tabs.length; k++) { var on = tabs[k].getAttribute('data-sky-tab') === name; tabs[k].setAttribute('aria-selected', on ? 'true' : 'false'); if (on) tabs[k].setAttribute('aria-current', 'true'); else tabs[k].removeAttribute('aria-current'); }
+  }
+  function panelOf(id) {
+    var el = id ? document.getElementById(id) : null;
+    if (!el) return null;
+    var p = el.closest ? el.closest('[data-sky-panel]') : null;
+    return p ? { name: p.getAttribute('data-sky-panel'), el: el, isPanel: p === el } : null;
+  }
+  function go(id, smooth) {
+    var t = panelOf(id);
+    if (!t) return false;
+    show(t.name);
+    // bring the start of what was asked for just under the sticky header and the tabs
+    var stick = (parseInt(getComputedStyle(nav).top, 10) || 0) + nav.offsetHeight;
+    var y = t.el.getBoundingClientRect().top + window.pageYOffset - stick - (t.isPanel ? 0 : 12);
+    window.scrollTo({ top: Math.max(0, y), behavior: smooth ? 'smooth' : 'auto' });
+    if (window.history && history.replaceState) history.replaceState(null, '', '#' + id);
+    return true;
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if (!a) return;
+    var id = a.getAttribute('href').slice(1);
+    if (id && go(id, true)) e.preventDefault();
+  });
+  window.addEventListener('hashchange', function () { go((location.hash || '').slice(1), false); });
+  var first = (location.hash || '').slice(1);
+  if (!(first && panelOf(first))) show('paidia'); else { show(panelOf(first).name); if (!panelOf(first).isPanel) setTimeout(function () { go(first, false); }, 60); }
 })();
 
 // «Τι κάνει ο χρόνος» (for the parents): a monthly amount until the child turns 18, shown as what was paid in and what

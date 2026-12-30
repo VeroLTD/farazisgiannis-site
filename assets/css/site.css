@@ -822,6 +822,51 @@ p { margin: 0 0 1em; max-width: 68ch; }
 .sky-own input:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 .sky-own.is-on { border-style: solid; border-color: #f7dc8b; background: rgba(247, 220, 139, .16); }
 .sky-own em { font-style: normal; color: #f7dc8b; }
+/* Σκυλλούρα: three tabs under the night sky (children, parents, the gifts), the goal card and the two gifts (owner 30 Dec 2026) */
+.sky-tabs { position: sticky; top: 88px; z-index: 8; background: #0a1630; border-bottom: 1px solid rgba(247, 220, 139, .3); box-shadow: 0 8px 20px rgba(10, 22, 48, .18); }
+.sky-tabs__in { display: flex; gap: .5rem; padding-top: .6rem; padding-bottom: .6rem; overflow-x: auto; scrollbar-width: none; }
+.sky-tabs__in::-webkit-scrollbar { display: none; }
+.sky-tab { flex: 1 0 auto; text-align: center; white-space: nowrap; padding: .7rem 1rem; min-height: 46px; border-radius: 999px; font-weight: 600; text-decoration: none; color: #f6f1e7; border: 1.5px solid rgba(247, 220, 139, .4); transition: background .15s, color .15s; }
+.sky-tab:hover { background: rgba(247, 220, 139, .14); color: #fff; }
+.sky-tab:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.sky-tab[aria-selected="true"], .sky-tab.is-on { background: linear-gradient(180deg, #f7dc8b, #e3b44b); color: #142a4c; border-color: #f7dc8b; }
+.sky-panel { scroll-margin-top: 150px; }
+.sky-panel[hidden] { display: none; }
+.sky-panel :is(#oneira, #stoxos, #gramma, #chronos, #elegxos) { scroll-margin-top: 150px; }
+.sky-goal .sky-lead { max-width: 44rem; }
+.sky-goal__box { max-width: 46rem; padding: clamp(1.3rem, 4vw, 2.2rem); border-radius: 22px; color: #f6f1e7; background: linear-gradient(180deg, #0a1630 0%, #142a4c 60%, #1f3f73 100%); box-shadow: var(--shadow); }
+.sky-goal__fields { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.sky-goal__f { display: grid; gap: .45rem; font-weight: 600; color: #f7dc8b; }
+.sky-goal__f input { font: inherit; font-weight: 700; width: 100%; min-height: 48px; padding: .6rem .8rem; border-radius: 12px; border: 1.5px solid rgba(247, 220, 139, .55); background: rgba(255, 255, 255, .1); color: #fff; -moz-appearance: textfield; }
+.sky-goal__f input::-webkit-outer-spin-button, .sky-goal__f input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.sky-goal__f input::placeholder { color: rgba(255, 255, 255, .5); font-weight: 400; }
+.sky-goal__f input:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.sky-goal__eur { display: flex; align-items: center; gap: .5rem; }
+.sky-goal__eur em { font-style: normal; font-size: 1.2rem; color: #f7dc8b; }
+.sky-goal__line { font-family: var(--display); font-size: 1.3rem; line-height: 1.35; color: #fff; margin: 1.3rem 0 0; }
+.sky-goal__line b { color: #f7dc8b; font-weight: 400; white-space: nowrap; }
+.sky-goal__go { margin: 1.2rem 0 0; }
+button.sky-btn { font: inherit; font-weight: 600; cursor: pointer; }
+.sky-goal__card { margin-top: 1.5rem; }
+.sky-goal__card[hidden] { display: none; }
+.sky-goal__card img { display: block; width: min(100%, 360px); height: auto; border-radius: 16px; border: 1px solid rgba(247, 220, 139, .4); box-shadow: 0 14px 34px rgba(0, 0, 0, .4); }
+.sky-goal__save { margin: 1.1rem 0 0; }
+.sky-goal__hint, .sky-goal__note { font-size: .88rem; line-height: 1.5; color: #cfd9ea; margin: .9rem 0 0; }
+.sky-gifts .sky-lead { max-width: 44rem; }
+.sky-gifts__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 1.6rem; margin-top: 1.8rem; align-items: stretch; }
+.sky-gift { background: #fff; border-radius: 20px; box-shadow: var(--shadow); padding: clamp(1.2rem, 3vw, 1.8rem); }
+.sky-gift h3 { margin: 1.1rem 0 .5rem; }
+.sky-gift__pic { margin: 0; }
+.sky-gift__pic img { display: block; width: 100%; height: auto; border-radius: 14px; }
+.sky-gift__pic--can { max-width: 220px; margin: 0 auto; }
+.sky-gift__pic--can img { box-shadow: 0 12px 28px rgba(10, 22, 48, .3); border-radius: 18px; }
+.sky-gift__two { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.sky-gift__pic figcaption { text-align: center; font-size: .9rem; color: var(--brass-deep); margin-top: .4rem; }
+.sky-link { font-weight: 600; color: var(--brass-deep); }
+.sky-gifts__church { display: grid; grid-template-columns: minmax(0, 460px) minmax(0, 1fr); gap: 2.4rem; align-items: center; margin-top: 2.6rem; }
+.sky-gifts__words h3 { margin-top: 0; }
+@media (max-width: 900px) { .sky-tabs { top: 72px; } .sky-tab { padding: .65rem .8rem; font-size: .95rem; } .sky-goal__fields { grid-template-columns: 1fr; } .sky-gifts__grid, .sky-gifts__church { grid-template-columns: 1fr; gap: 1.4rem; } }
+@media print { .sky-tabs, .sky-goal__box { display: none; } .sky-panel[hidden] { display: block; } }
 .section.sky-time { scroll-margin-top: 4rem; }
 .sky-time .sky-lead { max-width: 44rem; }
 .sky-calc { position: relative; max-width: 46rem; padding: clamp(1.3rem, 4vw, 2.2rem); border-radius: 22px; color: #f6f1e7; background: linear-gradient(180deg, #0a1630 0%, #142a4c 60%, #1f3f73 100%); box-shadow: var(--shadow); overflow: hidden; }
