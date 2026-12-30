@@ -824,9 +824,9 @@ p { margin: 0 0 1em; max-width: 68ch; }
 .sky-own em { font-style: normal; color: #f7dc8b; }
 /* Σκυλλούρα: three tabs under the night sky (children, parents, the gifts), the goal card and the two gifts (owner 30 Dec 2026) */
 .sky-tabs { position: sticky; top: 88px; z-index: 8; background: #0a1630; border-bottom: 1px solid rgba(247, 220, 139, .3); box-shadow: 0 8px 20px rgba(10, 22, 48, .18); }
-.sky-tabs__in { display: flex; gap: .5rem; padding-top: .6rem; padding-bottom: .6rem; overflow-x: auto; scrollbar-width: none; }
+.sky-tabs__in { display: flex; gap: .5rem; max-width: 34rem; padding-top: .6rem; padding-bottom: .6rem; overflow-x: auto; scrollbar-width: none; }
 .sky-tabs__in::-webkit-scrollbar { display: none; }
-.sky-tab { flex: 1 0 auto; text-align: center; white-space: nowrap; padding: .7rem 1rem; min-height: 46px; border-radius: 999px; font-weight: 600; text-decoration: none; color: #f6f1e7; border: 1.5px solid rgba(247, 220, 139, .4); transition: background .15s, color .15s; }
+.sky-tab { flex: 1 1 0; min-width: 0; text-align: center; white-space: nowrap; padding: .7rem 1rem; min-height: 46px; border-radius: 999px; font-weight: 600; text-decoration: none; color: #f6f1e7; border: 1.5px solid rgba(247, 220, 139, .4); transition: background .15s, color .15s; }
 .sky-tab:hover { background: rgba(247, 220, 139, .14); color: #fff; }
 .sky-tab:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 .sky-tab[aria-selected="true"], .sky-tab.is-on { background: linear-gradient(180deg, #f7dc8b, #e3b44b); color: #142a4c; border-color: #f7dc8b; }

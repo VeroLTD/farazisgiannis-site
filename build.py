@@ -1694,9 +1694,9 @@ def page_skylloura():
 <img class="sky-hero__scene" src="/assets/skylloura/skini.svg?v={ASSET_V}" alt="" width="1200" height="700" aria-hidden="true">
 <div class="sky-hero__hills" aria-hidden="true"></div></section>
 <nav class="sky-tabs" data-sky-tabs aria-label="Τι θέλετε να δείτε"><div class="wrap sky-tabs__in">
-<a class="sky-tab" href="#paidia" data-sky-tab="paidia">Για τα παιδιά</a>
-<a class="sky-tab" href="#goneis" data-sky-tab="goneis">Για τους γονείς</a>
-<a class="sky-tab" href="#dora" data-sky-tab="dora">Τα δώρα μας</a>
+<a class="sky-tab" href="#paidia" data-sky-tab="paidia">Παιδιά</a>
+<a class="sky-tab" href="#goneis" data-sky-tab="goneis">Γονείς</a>
+<a class="sky-tab" href="#dora" data-sky-tab="dora">Τα δώρα</a>
 </div></nav>
 <div class="sky-panel" id="paidia" data-sky-panel="paidia">
 <section class="section sky-dream" id="oneira"><div class="wrap sky-dream__in">
