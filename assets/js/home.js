@@ -232,6 +232,15 @@
   if (today && latest) {
     var tv = $('.today__video', today), snd = $('.today__sound', today), img = $('.today__poster', today);
     var stem = base + 'porta-' + two(latest);
+    // from 1 Jan 2027 (Cyprus time) the hero shows the New Year film «Ο απολογισμός» and leads to its page
+    if (data.ny && now >= Date.UTC(2026, 11, 31, 22, 0, 0)) {
+      img.src = data.ny.poster; img.alt = 'Η πρωτοχρονιάτικη ταινία «Ο απολογισμός»';
+      var nk = $('.today__k', today); if (nk) nk.textContent = 'Καλή χρονιά 2027';
+      if (line) line.textContent = '«Ο απολογισμός»: η ευχή μας για τη νέα χρονιά';
+      var more = $('.today__more', today); if (more) { more.href = data.ny.href; if (more.firstChild && more.firstChild.nodeType === 3) more.firstChild.nodeValue = 'Δείτε την ταινία'; }
+      today.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('a')) return; location.href = data.ny.href; });
+      return;
+    }
     var filmOn = isOpen(25) && data.film;
     if (filmOn) {
       img.src = base + 'liga-vimata-piso-v.jpg'; img.alt = 'Η χριστουγεννιάτικη ταινία «Λίγα βήματα πίσω»';

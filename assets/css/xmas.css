@@ -318,3 +318,20 @@ body:has(main > section:first-of-type:is(.hero, .page-head, .about-hero)) .xmas-
 .film-phones a { font-weight: 620; white-space: nowrap; }
 .film-more { margin-top: 1.4rem; font-size: .95rem; }
 .film-form .when + .when { margin-top: 0; }
+
+/* ---- New Year 2027: «Ο απολογισμός» (page_ny). The vertical film beside the words on wide screens, under them on a phone;
+   on a wide screen the horizontal film, when there is one (ny.js adds .is-wide). */
+.ny-head .wrap { grid-template-columns: minmax(0, 1fr); gap: clamp(1.1rem, 2.6vw, 1.8rem); }
+.ny-box { margin: 0; width: min(100%, 340px); justify-self: center; }
+.ny-box video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; border-radius: 16px; background: #05080f; box-shadow: 0 0 0 1px rgba(201, 164, 92, .55), 0 40px 80px -40px #000; }
+.ny-box figcaption { margin-top: .75rem; color: #a9b7ca; font-size: .93rem; text-align: center; }
+.ny-here { max-width: 46rem; }
+@media (min-width: 860px) {
+  .ny-head .wrap { grid-template-columns: minmax(0, 1fr) 340px; align-items: center; column-gap: clamp(2rem, 5vw, 4rem); }
+  .ny-box { grid-column: 2; grid-row: 1 / span 2; }
+  .ny-head .ny-head__actions { grid-column: 1; align-self: start; }
+  .ny-head.is-wide .wrap { grid-template-columns: minmax(0, 1fr); }
+  .ny-head.is-wide .ny-box { grid-column: 1; grid-row: auto; width: min(100%, 900px); justify-self: start; }
+  .ny-head.is-wide .ny-box video { aspect-ratio: 16 / 9; }
+  .ny-head.is-wide .ny-box figcaption { text-align: left; }
+}

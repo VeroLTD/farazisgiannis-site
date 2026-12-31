@@ -20,7 +20,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, 'site')
 BASE = 'https://farazisgiannis.com'
 UPDATED = '2026-10-14'   # privacy page "last updated" (call-back requests added 14 Oct 2026)
-ASSET_V = '2026-12-25'   # cache key of site.css / site.js, and the sitemap date (ideas track pages added 14 Oct 2026)
+ASSET_V = '2027-01-01'   # cache key of site.css / site.js, and the sitemap date (ideas track pages added 14 Oct 2026)
 PHONE = '+357 99 310341'; TEL = '+35799310341'
 OFFICE = '+357 22 124867'; OFFICE_TEL = '+35722124867'
 WHATSAPP = 'https://wa.me/35799310341'
@@ -61,6 +61,7 @@ SLUGS = {
     'xmas': {'el': 'xristougenna', 'en': 'xristougenna'},   # Greek only (page_xmas)
     'gifts': {'el': 'xristougenna/dora', 'en': 'xristougenna/dora'},   # Greek only (page_gifts)
     'film': {'el': 'liga-vimata-piso', 'en': 'liga-vimata-piso'},   # Greek only (page_film): the Christmas film and the study-plan form
+    'ny': {'el': '2027', 'en': '2027'},   # Greek only (page_ny): the New Year 2027 film «Ο απολογισμός» and the wish
     'skylloura': {'el': 'skylloura', 'en': 'skylloura'},   # Greek only, linked from nowhere (page_skylloura)
 }
 NAV = ['about', 'solutions', 'how', 'guides', 'contact']
@@ -456,6 +457,7 @@ XMAS = True
 _doors_file = os.path.join(ROOT, 'tools', 'xmas', 'doors.json')
 DOORS = json.load(open(_doors_file, encoding='utf8')) if os.path.exists(_doors_file) else []
 def door_ready(d): return os.path.exists(os.path.join(ROOT, 'assets', 'xmas', f'porta-{d:02d}.mp4'))
+NY_FILM = os.path.exists(os.path.join(ROOT, 'assets', 'ny', 'o-apologismos.mp4'))   # the New Year 2027 film (1 Jan 2027)
 XMAS_FILM = os.path.exists(os.path.join(ROOT, 'assets', 'xmas', 'liga-vimata-piso.mp4'))   # the film itself, from 25 Dec
 
 def _rng(seed):
@@ -522,7 +524,7 @@ def doors_section():
             '<span class="env__flap" aria-hidden="true"></span><span class="env__seal" aria-hidden="true">✦</span>'
             '<span class="door__film-k">25 Δεκεμβρίου · 9 το πρωί</span><span class="door__film-t">«Λίγα βήματα πίσω»</span>'
             '<span class="door__film-s">Η χριστουγεννιάτικη ταινία μας</span></button></div>')
-    payload = json.dumps({'days': data, 'film': XMAS_FILM, 'preview': PREVIEW}, ensure_ascii=False).replace('</', '<\\/')
+    payload = json.dumps({'days': data, 'film': XMAS_FILM, 'preview': PREVIEW, **({'ny': {'poster': '/assets/ny/o-apologismos-v.jpg', 'href': url('ny', 'el')}} if NY_FILM else {})}, ensure_ascii=False).replace('</', '<\\/')
     return f'''
 <section class="section doors-sec on-dark" id="portes"><div class="wrap">
 <div class="doors-top"><div class="section-head"><hr class="rule"><h2>24 πόρτες ως τα Χριστούγεννα</h2>
@@ -2031,6 +2033,49 @@ def page_film():
 </div></section>
 """ + callback_script() + f'<script src="/assets/js/film.js?v={ASSET_V}" defer></script>' + foot(lang)
 
+def page_ny():
+    """«Ο απολογισμός», the New Year 2027 film and wish (owner 1 Jan 2027, 00:39: an SMS to all his clients and friends with
+    a link, «να δημιουργηθεί μια σελίδα ωραία… για τη νέα χρονιά» and a place on the home page). A wish, not an offer: no
+    form, only his two phones and WhatsApp. Life business only: no insurer, no figure, no promise. Greek only; the film
+    carries English subtitles. The vertical film is the one people get on their phones; the horizontal one (when its file
+    is there) is shown on wide screens (ny.js)."""
+    import re, urllib.parse
+    lang = 'el'
+    title = '«Ο απολογισμός»: η ευχή μας για το 2027'
+    desc = 'Καλή χρονιά. Μια μικρή ταινία για τη νέα χρονιά: δεν μετράω τι απέκτησα, μετράω πρόσωπα. Η ευχή του Γιάννη Φαραζή για το 2027.'
+    h = head(lang, 'ny', title, desc)
+    h = re.sub(r'<link rel="alternate" hreflang="[^"]+" href="[^"]+">\n', '', h)
+    h = re.sub(r'<a class="lang" [^>]+>[^<]+</a>', '', h)
+    wa = WHATSAPP + '?text=' + urllib.parse.quote('Καλή χρονιά, Γιάννη! Είδα την ταινία «Ο απολογισμός».')
+    wide = os.path.exists(os.path.join(ROOT, 'assets', 'ny', 'o-apologismos-h.mp4'))
+    hattr = ' data-h="/assets/ny/o-apologismos-h.mp4" data-h-poster="/assets/ny/o-apologismos-h.jpg"' if wide else ''
+    film_link = f'<p class="film-more"><a href="{url("film", lang)}">Η ταινία των Χριστουγέννων: «Λίγα βήματα πίσω»</a></p>' if XMAS and XMAS_FILM else ''
+    return h + f"""<section class="page-head on-dark film-head ny-head"><div class="wrap"><div class="page-head__text">{crumbs_html(lang, (), 'Καλή χρονιά 2027')}
+<p class="page-head__kicker">Πρωτοχρονιά 2027</p><h1>Ο απολογισμός</h1>
+<p class="page-head__lead">Δεν μετράω τι απέκτησα. Μετράω πρόσωπα.</p></div>
+<figure class="ny-box" id="ny-box"><video id="ny-v" controls playsinline preload="metadata" poster="/assets/ny/o-apologismos-v.jpg" width="720" height="1280" src="/assets/ny/o-apologismos.mp4"{hattr} aria-label="Η ταινία «Ο απολογισμός»"></video>
+<figcaption>Ένα λεπτό, με ήχο. English subtitles.</figcaption></figure>
+<div class="actions film-head__actions ny-head__actions"><a class="btn btn-primary" href="{wa}" rel="noopener">{ICON['wa']}Στείλτε μου την ευχή σας</a><a class="btn btn-ghost" href="tel:{TEL}">{ICON['phone']}Καλέστε με</a></div>
+</div></section>
+<section class="section"><div class="wrap xmas-letter film-letter">
+<div class="section-head"><hr class="rule"><h2>Η ευχή μου για το 2027</h2></div>
+<p>Κάθε χρόνο, τέτοια βραδιά, κάνω τον απολογισμό μου. Δεν μετράω τι απέκτησα. Μετράω πρόσωπα.</p>
+<p>Αυτούς που είναι εδώ, γύρω μου. Κι αυτούς που λείπουν, και τους κρατάω πάντα μια θέση στο τραπέζι.</p>
+<p>Ξέρω όμως πως δεν έχουν όλοι αυτή τη ζεστασιά. Γι’ αυτό εύχομαι το 2027 να φέρει κάθε άνθρωπο κοντά σε όσους αγαπά. Όποιος δεν έχει κανέναν δικό του, να βρει μια στέγη και μια παρηγοριά. Και κάθε παιδί του κόσμου να είναι ευτυχισμένο, με το χαμόγελο στα χείλη.</p>
+<p>Σας ευχαριστώ για το 2026: για την εμπιστοσύνη, για κάθε κουβέντα, και για την αγάπη που δείξατε στην ταινία των Χριστουγέννων.</p>
+<p>Καλή χρονιά. Ο νέος χρόνος να φέρει στον καθένα αυτό που ποθεί η ψυχή του.</p>
+<p class="booklet-sign">Γιάννης Φαραζής<small>Ασφαλιστικός Σύμβουλος</small></p>
+<p class="film-note">Τα πρόσωπα στην ταινία είναι ψηφιακά δημιουργημένα· η ιστορία είναι όλων μας.</p>
+</div></section>
+<section class="section tint"><div class="wrap ny-here">
+<div class="section-head"><hr class="rule"><h2>Είμαι εδώ και φέτος</h2></div>
+<p>Αν μέσα στη χρονιά θελήσετε να δούμε μαζί κάτι για εσάς ή για τους δικούς σας, ένα τηλεφώνημα αρκεί. Χωρίς χρέωση και χωρίς δέσμευση.</p>
+<p class="film-phones"><span>Κινητό <a href="tel:{TEL}">{PHONE}</a></span><span>Γραφείο <a href="tel:{OFFICE_TEL}">{OFFICE}</a></span></p>
+<div class="actions"><a class="btn btn-ghost" href="{wa}" rel="noopener">{ICON['wa']}Γράψτε μου στο WhatsApp</a></div>
+{film_link}
+</div></section>
+""" + f'<script src="/assets/js/ny.js?v={ASSET_V}" defer></script>' + foot(lang)
+
 def redirect_page(to):
     return f'<!doctype html><html lang="el"><head><meta charset="utf-8"><title>Giannis Farazis</title><link rel="canonical" href="{BASE}{to}"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url={to}"></head><body><p><a href="{to}">farazisgiannis.com{to}</a></p></body></html>\n'
 
@@ -2133,6 +2178,7 @@ def main():
     write('skylloura/index.html', with_print_qr(page_skylloura(), '/skylloura/')); urls.append(('skylloura', 'el', '/skylloura/'))
     for alt in ('Skylloura', 'SKYLLOURA', 'σκυλλούρα', 'Σκυλλούρα', 'skyloura'): write(f'{alt}/index.html', redirect_page('/skylloura/'))
     if XMAS: write('xristougenna/dora/index.html', with_print_qr(page_gifts(), '/xristougenna/dora/')); urls.append(('gifts', 'el', '/xristougenna/dora/'))   # Greek only
+    if NY_FILM: write('2027/index.html', with_print_qr(page_ny(), '/2027/')); urls.append(('ny', 'el', '/2027/'))   # Greek only
     if XMAS and XMAS_FILM: write('liga-vimata-piso/index.html', with_print_qr(page_film(), '/liga-vimata-piso/')); urls.append(('film', 'el', '/liga-vimata-piso/'))   # Greek only
     for old, to in LEGACY.items(): write(f'{old}/index.html', redirect_page(to))
     write('404.html', with_print_qr(page_404(), '/'))
@@ -2148,7 +2194,7 @@ def main():
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
     for pid, lang, u in urls:
         sm.append(f'<url><loc>{BASE}{u}</loc><lastmod>{ASSET_V}</lastmod>'
-                  + ''.join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{BASE}{url(pid, l)}"/>' for l in LANGS if pid not in ('booklet', 'xmas', 'gifts', 'film', 'skylloura')) + '</url>')
+                  + ''.join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{BASE}{url(pid, l)}"/>' for l in LANGS if pid not in ('booklet', 'xmas', 'gifts', 'film', 'ny', 'skylloura')) + '</url>')
     sm.append('</urlset>')
     write('sitemap.xml', '\n'.join(sm) + '\n')
     write('llms.txt', f'''# Giannis Farazis — Insurance Advisor (Cyprus)
